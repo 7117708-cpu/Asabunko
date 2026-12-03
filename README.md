@@ -18,7 +18,7 @@ _Your files and the sources of the community, in one warm app_
 
 <p align="center">
   <a href="https://github.com/Stiven-Gjekaj/Asabunko/actions/workflows/ci.yml"><img src="https://github.com/Stiven-Gjekaj/Asabunko/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
-  <img src="https://img.shields.io/badge/license-MIT-17130F?style=flat-square" alt="MIT License"/>
+  <img src="https://img.shields.io/badge/license-CC_BY--NC_4.0-17130F?style=flat-square" alt="CC BY-NC 4.0 License"/>
 </p>
 
 </div>
@@ -211,7 +211,7 @@ and change the look.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Karla is under the SIL Open Font License, in
+CC BY-NC 4.0. You can fork, change, and share it with credit, but not for a commercial purpose. See [LICENSE](LICENSE). Karla is under the SIL Open Font License, in
 [licenses/](licenses/Karla-OFL.txt). The app links the libarchive of the
 system, under the BSD License. The Aidoku sources run in WasmKit, under the
 Apache License 2.0, with SwiftSoup, under the MIT License. The JavaScript bundle has cheerio,
