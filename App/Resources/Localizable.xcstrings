@@ -2314,12 +2314,12 @@
         }
       }
     },
-    "The code is under the MIT License. Karla, the font of the app, is under the SIL Open Font License, Version 1.1. The archives open with libarchive, under the BSD License.": {
+    "The code is under the CC BY-NC 4.0 licence. Karla, the font of the app, is under the SIL Open Font License, Version 1.1. The archives open with libarchive, under the BSD License.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "コードは MIT ライセンスです。アプリのフォント Karla は SIL Open Font License 1.1 です。アーカイブは BSD ライセンスの libarchive で開きます。"
+            "value": "コードは CC BY-NC 4.0 ライセンスです。アプリのフォント Karla は SIL Open Font License 1.1 です。アーカイブは BSD ライセンスの libarchive で開きます。"
           }
         }
       }
