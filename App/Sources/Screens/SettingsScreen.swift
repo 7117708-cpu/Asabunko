@@ -101,7 +101,7 @@ struct SettingsScreen: View {
                     Text("Asabunko keeps your books on this device. It has no account and no analytics. The app asks GitHub for the newest version.")
                 }
                 Section("Licenses") {
-                    Text("The code is under the CC BY-NC 4.0 licence. Karla, the font of the app, is under the SIL Open Font License, Version 1.1. The archives open with libarchive, under the BSD License.")
+                    Text("The code is under the GPL-3.0-or-later licence. Karla, the font of the app, is under the SIL Open Font License, Version 1.1. The archives open with libarchive, under the BSD License.")
                         .foregroundStyle(Palette.textSecondary)
                     Button(showFontLicense ? "Hide the font license" : "Show the font license") {
                         showFontLicense.toggle()
