@@ -73,14 +73,29 @@ struct LibraryScreen: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { importing = true } label: { Image(systemName: "plus") }
+                    Button { presentImporter() } label: { Image(systemName: "plus") }
                         .accessibilityLabel("Import")
                 }
             }
             .overlay(alignment: .bottom) { importBanner }
             .fileImporter(isPresented: $importing, allowedContentTypes: ComicTypes.all, allowsMultipleSelection: true) { result in
-                guard case let .success(urls) = result else { return }
-                Task { await app.importItems(urls) }
+                importing = false
+                guard case let .success(urls) = result else {
+                    // A tap on Cancel is not a failure, so it stays quiet.
+                    if case let .failure(error) = result, (error as NSError).code != NSUserCancelledError {
+                        app.fault = "Could not open the file picker."
+                    }
+                    return
+                }
+                Task {
+                    await app.importItems(urls)
+                    // An alert that comes while the picker closes does not show, so it waits for the picker.
+                    if let fault = app.fault {
+                        app.fault = nil
+                        try? await Task.sleep(for: .milliseconds(600))
+                        app.fault = fault
+                    }
+                }
             }
             // A notification of new chapters opens its book.
             .onChange(of: app.openRequest, initial: true) { _, id in
@@ -171,13 +186,19 @@ struct LibraryScreen: View {
         }
     }
 
+    /// Opens the file picker. Setting it true again while it is still true does nothing, so it goes false first and true on the next run loop.
+    private func presentImporter() {
+        importing = false
+        DispatchQueue.main.async { importing = true }
+    }
+
     private var emptyShelf: some View {
         EmptyArt(
             covers: app.discover.covers.dropFirst(3).map { $0 },
             title: "Your shelf is empty",
             text: "Find a title in Discover or Search, and bookmark it. Or import an EPUB, a PDF, a comic archive such as CBZ or CBR, a TXT, FB2, MOBI, or AZW3 file, or a folder of images, from Files."
         ) {
-            Button("Import a book") { importing = true }.buttonStyle(PillButtonStyle())
+            Button("Import a book") { presentImporter() }.buttonStyle(PillButtonStyle())
         }
         .card()
     }
