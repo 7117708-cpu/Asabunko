@@ -51,7 +51,7 @@ struct EmptyArt<Actions: View>: View {
     let covers: [URLRequest]
     /// The keys of the String Catalog, so that the text has the language of the device.
     let title: LocalizedStringKey
-    let text: LocalizedStringKey
+    let text: LocalizedStringKey? = nil
     @ViewBuilder var actions: () -> Actions
 
     var body: some View {
@@ -60,11 +60,13 @@ struct EmptyArt<Actions: View>: View {
             Text(title)
                 .font(Karla.font(22, .bold, relativeTo: .title2))
                 .multilineTextAlignment(.center)
-            Text(text)
-                .font(Karla.font(15))
-                .foregroundStyle(Palette.textSecondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
+            if let text {
+                Text(text)
+                    .font(Karla.font(15))
+                    .foregroundStyle(Palette.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             actions().padding(.top, 4)
         }
         .padding(.horizontal, 24)
@@ -74,7 +76,7 @@ struct EmptyArt<Actions: View>: View {
 }
 
 extension EmptyArt where Actions == EmptyView {
-    init(covers: [URLRequest], title: LocalizedStringKey, text: LocalizedStringKey) {
+    init(covers: [URLRequest], title: LocalizedStringKey, text: LocalizedStringKey? = nil) {
         self.init(covers: covers, title: title, text: text) { EmptyView() }
     }
 }

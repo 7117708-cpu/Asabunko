@@ -56,7 +56,7 @@ private struct TrackerSection: View {
         } header: {
             Text(kind.name)
         } footer: {
-            Text("Register a client on \(kind.name) with the redirect URI \(kind.redirect), and paste its ID here. Then hold a book in the Library and choose Track.")
+            Text("Redirect URI: \(kind.redirect)")
         }
     }
 

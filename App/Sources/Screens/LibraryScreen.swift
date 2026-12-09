@@ -32,8 +32,7 @@ struct LibraryScreen: View {
                     } else {
                         if !app.library.continueReading.isEmpty && query.isEmpty && filters.isEmpty { continueReading }
                         if app.library.readList.isEmpty {
-                            EmptyArt(covers: [], title: "Your read list is empty",
-                                     text: "Tap the bookmark on the page of a title to keep it here. A book that you import goes here too.")
+                            EmptyArt(covers: [], title: "Your read list is empty")
                         } else {
                             readList
                         }
@@ -195,8 +194,7 @@ struct LibraryScreen: View {
     private var emptyShelf: some View {
         EmptyArt(
             covers: app.discover.covers.dropFirst(3).map { $0 },
-            title: "Your shelf is empty",
-            text: "Find a title in Discover or Search, and bookmark it. Or import an EPUB, a PDF, a comic archive such as CBZ or CBR, a TXT, FB2, MOBI, or AZW3 file, or a folder of images, from Files."
+            title: "Your shelf is empty"
         ) {
             Button("Import a book") { presentImporter() }.buttonStyle(PillButtonStyle())
         }
@@ -508,10 +506,6 @@ struct CategoriesSheet: View {
                         app.changeLibrary { library in ids.forEach { library.removeCategory($0) } }
                     }
                     .onMove { from, to in app.changeLibrary { $0.categories.move(fromOffsets: from, toOffset: to) } }
-                } footer: {
-                    if !app.library.categories.isEmpty {
-                        Text("Hold a book of the read list to put it in a category. Swipe a category to remove it. A book stays in the read list when its category goes.")
-                    }
                 }
             }
             .asaForm()

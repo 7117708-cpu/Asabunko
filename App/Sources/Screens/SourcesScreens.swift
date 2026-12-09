@@ -20,8 +20,6 @@ struct SourcesHomeScreen: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
-            } footer: {
-                Text("Paste the URLs of your catalogs and source lists. Asabunko installs the sources of each list in the languages of this device. Search and Discover use all installed sources.")
             }
             if !app.library.installed.isEmpty {
                 Section {
@@ -42,8 +40,6 @@ struct SourcesHomeScreen: View {
                     }
                 } header: {
                     Text("Installed (\(app.library.installed.count))")
-                } footer: {
-                    Text("Swipe a source to remove it. Open a list below to add a source in another language.")
                 }
             }
             ForEach(groups, id: \.title) { group in
@@ -55,8 +51,6 @@ struct SourcesHomeScreen: View {
             }
             Section {
                 Toggle("Show sources for adults", isOn: $adult)
-            } footer: {
-                Text("A list marks some sources for adults. Asabunko does not install them and hides them until you turn this on.")
             }
         }
         .asaForm()
@@ -153,8 +147,6 @@ struct SourcesScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Paste one URL on each line. Asabunko finds the kind of each source.")
-                    .font(Karla.font(15)).foregroundStyle(Palette.textSecondary)
                 kinds
                 TextEditor(text: $draft)
                     .focused($editing)
@@ -169,8 +161,6 @@ struct SourcesScreen: View {
                     .background(Palette.surface, in: RoundedRectangle(cornerRadius: corner, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: corner, style: .continuous).stroke(editing ? Palette.accent : Palette.outline))
                     .accessibilityLabel("Source list")
-                Text("Save installs the sources of each new list. The new list replaces the old list. To remove a list and its sources, remove its line. For a server with an account, write https://user:password@host/... The password goes to the Keychain, and the list shows only the user name.")
-                    .font(Karla.font(13)).foregroundStyle(Palette.textSecondary)
                 HStack(spacing: 10) {
                     Button("Save", action: save).buttonStyle(PillButtonStyle())
                     // The system paste button reads the clipboard with no prompt. A plain

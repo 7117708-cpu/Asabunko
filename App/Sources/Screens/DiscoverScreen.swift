@@ -15,8 +15,7 @@ struct DiscoverScreen: View {
                         title.padding(.horizontal, gutter)
                         EmptyArt(
                             covers: [],
-                            title: "Nothing to discover yet",
-                            text: "Add a source list in Settings, Sources. Asabunko installs its sources, and their popular titles show here."
+                            title: "Nothing to discover yet"
                         ) {
                             NavigationLink { SourcesHomeScreen() } label: { Text("Add sources") }
                                 .buttonStyle(PillButtonStyle())

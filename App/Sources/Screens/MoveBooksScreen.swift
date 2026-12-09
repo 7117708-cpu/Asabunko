@@ -58,8 +58,6 @@ struct MoveBooksScreen: View {
                         .disabled(usable.isEmpty)
                 } header: {
                     Text("Matches")
-                } footer: {
-                    Text("Each book keeps its place at the chapter with the same number. The downloads of the old source leave the device.")
                 }
             }
             if let moved { Section { Text("\(moved) book\(moved == 1 ? "" : "s") moved.") } }

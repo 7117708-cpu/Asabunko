@@ -142,13 +142,12 @@ struct SearchScreen: View {
     private var content: some View {
         let groups = shown
         if app.library.installed.isEmpty {
-            EmptyArt(covers: [], title: "No sources yet", text: "Search asks your installed sources. Add a source list in Settings, Sources, and Asabunko installs its sources.") {
+            EmptyArt(covers: [], title: "No sources yet") {
                 NavigationLink { SourcesHomeScreen() } label: { Text("Add sources") }.buttonStyle(PillButtonStyle())
             }
         } else if model.query.isEmpty {
             if !recent.isEmpty { recentSearches }
-            EmptyArt(covers: app.discover.covers, title: "Find a manga or a novel",
-                     text: "Type a title and press Search. Asabunko asks your \(app.library.installed.count) sources at the same time.")
+            EmptyArt(covers: app.discover.covers, title: "Find a manga or a novel")
         } else {
             kindPicker
             if groups.isEmpty && !model.searching {

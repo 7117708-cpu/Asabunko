@@ -14,8 +14,6 @@ struct StorageScreen: View {
             Section {
                 LabeledContent("Downloads", value: format(sizes.values.reduce(0, +)))
                 Button("Remove all downloads", role: .destructive) { clearing = true }.disabled(sizes.isEmpty)
-            } footer: {
-                Text("The books from your files are not here. They stay until you delete them.")
             }
             Section("Books") {
                 ForEach(books) { book in
