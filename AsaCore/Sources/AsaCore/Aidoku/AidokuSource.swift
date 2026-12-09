@@ -272,6 +272,20 @@ public final class AidokuSource: OnlineSource, @unchecked Sendable {
         return try await list(latestListing, page: number)
     }
 
+    /// The named lists of the source, except the ones that Discover already
+    /// shows as Popular and New chapters.
+    public var sections: [(id: String, name: String)] {
+        let skip = Set([popularListing?.id, latestListing?.id].compactMap { $0 })
+        return listings.filter { !skip.contains($0.id) }.map { ($0.id, $0.name) }
+    }
+
+    public func page(section id: String, page number: Int) async throws -> OnlinePage {
+        guard let listing = listings.first(where: { $0.id == id }) else {
+            return OnlinePage(items: [], hasMore: false)
+        }
+        return try await list(listing, page: number)
+    }
+
     public func search(_ query: String, page number: Int) async throws -> OnlinePage {
         try await browse(query, page: number)
     }
