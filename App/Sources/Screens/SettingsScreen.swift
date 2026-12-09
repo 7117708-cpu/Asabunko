@@ -25,8 +25,6 @@ struct SettingsScreen: View {
                         Button("Start a new library", role: .destructive) { startingOver = true }
                     } header: {
                         Text("The library did not load")
-                    } footer: {
-                        Text("Asabunko does not save while the library file cannot be read, so the file stays as it is. Restore a backup below, or start a new, empty library. A copy of the old file stays next to it.")
                     }
                 }
                 Section {
@@ -62,8 +60,6 @@ struct SettingsScreen: View {
                             SettingsIcon(systemImage: "chart.line.uptrend.xyaxis", color: .orange)
                         }
                     }
-                } footer: {
-                    Text("Your catalogs and source lists, and the sources that Search and Discover use.")
                 }
                 Section {
                     Toggle("Check in the background", isOn: Binding(get: { checks }, set: { on in
@@ -74,8 +70,6 @@ struct SettingsScreen: View {
                     Toggle("Download only on Wi-Fi", isOn: $wifiOnly)
                 } header: {
                     Text("New chapters")
-                } footer: {
-                    Text("The books of your read list check for new chapters some times each day, when iOS lets the app run. A notification tells you about new chapters. A book with \"Download new chapters\" on downloads them after the check.")
                 }
                 Section("Look") {
                     Picker("Appearance", selection: $appearance) {
@@ -90,8 +84,6 @@ struct SettingsScreen: View {
                     Toggle("Private reading", isOn: $privateReading)
                 } header: {
                     Text("Reader")
-                } footer: {
-                    Text("A book uses this mode until you choose a mode for it in the reader. A comic with \"YesAndRightToLeft\" in its ComicInfo.xml opens from the right to the left. With \"Keep the screen on\", the screen does not go dark while a book is open. With \"Private reading\", the books that you read do not go into the history or into Continue reading.")
                 }
                 Section {
                     Button("Save a backup") {
@@ -100,8 +92,6 @@ struct SettingsScreen: View {
                     Button("Restore a backup") { restoring = true }
                 } header: {
                     Text("Backup")
-                } footer: {
-                    Text("The backup is one file with your books, your places, your sources, and the chapters of your online books. It does not hold the files of your books or the passwords of your sources. Keep it in Files or in iCloud Drive.")
                 }
                 Section {
                     if let newer {
@@ -131,8 +121,6 @@ struct SettingsScreen: View {
                     LabeledContent("Version", value: AppInfo.version)
                 } header: {
                     Text("About")
-                } footer: {
-                    Text("Asabunko keeps your books on this device. It has no account and no analytics. The app asks GitHub for the newest version.")
                 }
                 Section("Licenses") {
                     Text("The code is under the GPL-3.0-or-later licence. Karla, the font of the app, is under the SIL Open Font License, Version 1.1. The archives open with libarchive, under the BSD License.")
