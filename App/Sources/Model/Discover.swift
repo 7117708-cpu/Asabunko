@@ -72,19 +72,22 @@ final class DiscoverFeed {
 
         var popular: [(InstalledSource, [Item])] = []
         var latest: [(InstalledSource, [Item])] = []
-        await withTaskGroup(of: (InstalledSource, [Item], [Item]).self) { group in
+        var sections: [(InstalledSource, [(id: String, name: String, items: [Item])])] = []
+        await withTaskGroup(of: (InstalledSource, [Item], [Item], [(id: String, name: String, items: [Item])]).self) { group in
             for source in installed {
                 group.addTask { await self.lists(of: source, app: app) }
             }
-            for await (source, top, new) in group {
+            for await (source, top, new, secs) in group {
                 if !top.isEmpty { popular.append((source, top)) }
                 if !new.isEmpty { latest.append((source, new)) }
+                if !secs.isEmpty { sections.append((source, secs)) }
             }
         }
         // The order of the rows follows the order of the sources, not the order of the answers.
         let order = Dictionary(uniqueKeysWithValues: installed.enumerated().map { ($1.id, $0) })
         popular.sort { order[$0.0.id, default: 0] < order[$1.0.id, default: 0] }
         latest.sort { order[$0.0.id, default: 0] < order[$1.0.id, default: 0] }
+        sections.sort { order[$0.0.id, default: 0] < order[$1.0.id, default: 0] }
 
         var next: [Row] = []
         let byID = Dictionary((popular + latest).flatMap(\.1).map { ($0.hit, $0) }, uniquingKeysWith: { a, _ in a })
@@ -99,6 +102,11 @@ final class DiscoverFeed {
         if !updates.isEmpty { next.append(Row(id: "latest", title: "New chapters", items: updates)) }
         for (source, items) in popular where popular.count > 1 {
             next.append(Row(id: "source:" + source.id, title: "Popular on \(source.info.name)", items: items))
+        }
+        for (source, secs) in sections {
+            for sec in secs {
+                next.append(Row(id: "section:" + source.id + ":" + sec.id, title: sec.name, items: sec.items))
+            }
         }
         // A load that a newer load stopped does not write its rows.
         guard !Task.isCancelled else { return }
@@ -119,9 +127,9 @@ final class DiscoverFeed {
         }
     }
 
-    /// The popular and the latest titles of one source.
-    private func lists(of source: InstalledSource, app: AppModel) async -> (InstalledSource, [Item], [Item]) {
-        guard let loaded = try? await app.load(source) else { return (source, [], []) }
+    /// The popular, the latest, and the named sections of one source.
+    private func lists(of source: InstalledSource, app: AppModel) async -> (InstalledSource, [Item], [Item], [(id: String, name: String, items: [Item])]) {
+        guard let loaded = try? await app.load(source) else { return (source, [], [], []) }
         func items(_ page: OnlinePage?) -> [Item] {
             (page?.items ?? []).prefix(20).map {
                 Item(hit: SearchHit(source: source.id, series: $0), cover: $0.cover.map(loaded.imageRequest), sourceName: source.info.name)
@@ -129,7 +137,13 @@ final class DiscoverFeed {
         }
         let top = items(try? await loaded.popular(page: 1))
         let new = loaded.canShowLatest ? items(try? await loaded.latest(page: 1)) : []
-        return (source, top, new)
+        var secs: [(id: String, name: String, items: [Item])] = []
+        for section in loaded.sections {
+            guard let page = try? await loaded.page(section: section.id, page: 1) else { continue }
+            let list = items(page)
+            if !list.isEmpty { secs.append((id: section.id, name: section.name, items: list)) }
+        }
+        return (source, top, new, secs)
     }
 
     private func details(of item: Item, in source: InstalledSource, app: AppModel) async -> OnlineDetails? {
