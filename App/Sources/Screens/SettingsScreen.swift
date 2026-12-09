@@ -34,12 +34,34 @@ struct SettingsScreen: View {
                         LabeledContent {
                             Text("\(app.library.installed.count) installed")
                         } label: {
-                            Label("Sources", systemImage: "square.stack.3d.up")
+                            Label {
+                                Text("Sources")
+                            } icon: {
+                                SettingsIcon(systemImage: "square.stack.3d.up", color: .blue)
+                            }
                         }
                     }
-                    NavigationLink { MoveBooksScreen() } label: { Label("Move books to another source", systemImage: "arrow.left.arrow.right") }
-                    NavigationLink { StorageScreen() } label: { Label("Storage", systemImage: "internaldrive") }
-                    NavigationLink { TrackersScreen() } label: { Label("Trackers", systemImage: "chart.line.uptrend.xyaxis") }
+                    NavigationLink { MoveBooksScreen() } label: {
+                        Label {
+                            Text("Move books to another source")
+                        } icon: {
+                            SettingsIcon(systemImage: "arrow.left.arrow.right", color: .purple)
+                        }
+                    }
+                    NavigationLink { StorageScreen() } label: {
+                        Label {
+                            Text("Storage")
+                        } icon: {
+                            SettingsIcon(systemImage: "internaldrive", color: .gray)
+                        }
+                    }
+                    NavigationLink { TrackersScreen() } label: {
+                        Label {
+                            Text("Trackers")
+                        } icon: {
+                            SettingsIcon(systemImage: "chart.line.uptrend.xyaxis", color: .orange)
+                        }
+                    }
                 } footer: {
                     Text("Your catalogs and source lists, and the sources that Search and Discover use.")
                 }
@@ -84,15 +106,27 @@ struct SettingsScreen: View {
                 Section {
                     if let newer {
                         Link(destination: URL(string: AppInfo.repository + "/releases/latest")!) {
-                            Label("Version \(newer) is available", systemImage: "arrow.down.circle")
+                            Label {
+                                Text("Version \(newer) is available")
+                            } icon: {
+                                SettingsIcon(systemImage: "arrow.down.circle", color: .green)
+                            }
                         }
                         .font(Karla.font(16, .bold))
                     }
                     Link(destination: URL(string: AppInfo.kofi)!) {
-                        Label("Support the project on Ko-fi", systemImage: "cup.and.saucer")
+                        Label {
+                            Text("Support the project on Ko-fi")
+                        } icon: {
+                            SettingsIcon(systemImage: "cup.and.saucer", color: .pink)
+                        }
                     }
                     Link(destination: URL(string: AppInfo.repository)!) {
-                        Label("Source code on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+                        Label {
+                            Text("Source code on GitHub")
+                        } icon: {
+                            SettingsIcon(systemImage: "chevron.left.forwardslash.chevron.right", color: .gray)
+                        }
                     }
                     LabeledContent("Version", value: AppInfo.version)
                 } header: {
@@ -159,7 +193,7 @@ struct SettingsScreen: View {
                     }
                 }
             } message: {
-                Text("The backup takes the place of your library and your sources. Your online books come back, and their chapters download again.")
+                Text("The backup takes the place of your library and your sources. Your online books come back, and the chapters download again.")
             }
             .confirmationDialog("Start a new library?", isPresented: $startingOver, titleVisibility: .visible) {
                 Button("Start a new library", role: .destructive) { app.startNewLibrary() }

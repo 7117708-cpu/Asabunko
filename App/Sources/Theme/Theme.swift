@@ -1,21 +1,22 @@
 import SwiftUI
 import UIKit
 
-/// The palette of Asabunko. It comes from ZettaStream, with warm tones in place of black and white.
-/// Each colour has a dark form, warm charcoal, and a light form, paper. The accent is the red of the logo.
+/// The palette of Asabunko. It follows the iOS system colours, so the app looks like a native Apple app:
+/// a lavender-grey grouped background, white cards, and the pink accent of Aidoku.
+/// Each colour has a dark form and a light form.
 enum Palette {
-    static let background = dynamic(dark: 0x17130F, light: 0xF6F0E4)
-    static let surface = dynamic(dark: 0x211C17, light: 0xFBF7EE)
-    static let surfaceHigh = dynamic(dark: 0x2C251F, light: 0xEFE6D6)
-    static let outline = dynamic(dark: 0x3A3129, light: 0xE2D6C2)
-    static let accent = dynamic(dark: 0xEE6271, light: 0xB8303F)
-    static let onAccent = dynamic(dark: 0x1E0A0E, light: 0xFFF8EE)
-    static let textPrimary = dynamic(dark: 0xF3EADF, light: 0x2B231C)
-    static let textSecondary = dynamic(dark: 0xA89B8C, light: 0x6A5C4E)
-    static let danger = dynamic(dark: 0xE5746A, light: 0xB23A30)
+    static let background = dynamic(dark: 0x000000, light: 0xF2F2F7)
+    static let surface = dynamic(dark: 0x1C1C1E, light: 0xFFFFFF)
+    static let surfaceHigh = dynamic(dark: 0x2C2C2E, light: 0xFFFFFF)
+    static let outline = dynamic(dark: 0x38383A, light: 0xC6C6C8)
+    static let accent = dynamic(dark: 0xFF375F, light: 0xFF2D55)
+    static let onAccent = dynamic(dark: 0xFFFFFF, light: 0xFFFFFF)
+    static let textPrimary = dynamic(dark: 0xFFFFFF, light: 0x000000)
+    static let textSecondary = dynamic(dark: 0xAEAEB2, light: 0x6C6C70)
+    static let danger = dynamic(dark: 0xFF453A, light: 0xFF3B30)
     /// The space around a page in the reader. It is darker than the background, so that the page stands out.
     static let readerBackground = dynamic(dark: readerDark, light: readerLight)
-    static let readerDark: UInt32 = 0x0F0C0A, readerLight: UInt32 = 0xEDE5D6
+    static let readerDark: UInt32 = 0x000000, readerLight: UInt32 = 0xF2F2F7
 
     static func uiColor(dark: UInt32, light: UInt32) -> UIColor {
         UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) }
@@ -37,42 +38,54 @@ extension UIColor {
     }
 }
 
-/// The corner radius of every card, button, and cover. It is softer than the 8 points of ZettaStream.
-let corner: CGFloat = 14
+/// The corner radius of every card, button, and cover. It is rounder than the 8 points of the system,
+/// so cards feel soft and native, like the grouped cards of the iOS Settings app.
+let corner: CGFloat = 20
 
 /// The space at the left and the right of the content of a screen.
-let gutter: CGFloat = 18
+let gutter: CGFloat = 20
 
-/// Karla, the font of ZettaStream, under the SIL Open Font License.
-/// One variable file gives each weight, so the weight goes to the `wght` axis.
+/// The system font, so the app reads like a native iOS app. Karla is no longer used.
+/// The function keeps its old name and shape, so every call site works unchanged.
 enum Karla {
-    private static let weightAxis = 0x7767_6874
-
     /// The size follows Dynamic Type: SwiftUI scales it with `style` each time the setting changes.
     static func font(_ size: CGFloat, _ weight: Font.Weight = .regular, relativeTo style: Font.TextStyle = .body) -> Font {
-        Font.custom("Karla-Regular", size: size, relativeTo: style).weight(weight)
+        Font.system(size: size, weight: weight)
     }
 
     static func uiFont(_ size: CGFloat, _ weight: Font.Weight) -> UIFont {
-        let descriptor = UIFontDescriptor(fontAttributes: [
-            .name: "Karla-Regular",
-            kCTFontVariationAttribute as UIFontDescriptor.AttributeName: [weightAxis: weight.axisValue],
-        ])
-        return UIFont(descriptor: descriptor, size: size)
+        UIFont.systemFont(ofSize: size, weight: weight.uiKitWeight)
     }
 }
 
 private extension Font.Weight {
-    var axisValue: CGFloat {
+    var uiKitWeight: UIFont.Weight {
         switch self {
-        case .ultraLight, .thin: 200
-        case .light: 300
-        case .medium: 500
-        case .semibold: 600
-        case .bold: 700
-        case .heavy, .black: 800
-        default: 400
+        case .ultraLight: .ultraLight
+        case .thin: .thin
+        case .light: .light
+        case .medium: .medium
+        case .semibold: .semibold
+        case .bold: .bold
+        case .heavy: .heavy
+        case .black: .black
+        default: .regular
         }
+    }
+}
+
+/// A coloured rounded-square icon in the style of the iOS Settings app:
+/// a white SF Symbol on a solid colour square.
+struct SettingsIcon: View {
+    var systemImage: String
+    var color: Color
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(width: 28, height: 28)
+            .background(color, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
     }
 }
 
@@ -101,7 +114,7 @@ enum Appearance: String, CaseIterable, Identifiable {
     static let key = "appearance"
 }
 
-/// The look of every screen and every sheet: the warm background and the chosen appearance.
+/// The look of every screen and every sheet: the grouped background and the chosen appearance.
 private struct AsaScreen: ViewModifier {
     @AppStorage(Appearance.key) private var appearance = Appearance.system
 
