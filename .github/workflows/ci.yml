@@ -25,3 +25,8 @@ jobs:
         run: swift test -c release --package-path AsaCore
       - name: Build the IPA
         run: ./scripts/build-ipa.sh
+      - name: Upload the IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Asabunko.ipa
+          path: build/Asabunko.ipa
