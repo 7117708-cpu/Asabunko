@@ -13,8 +13,8 @@ struct ContinueReadingWidget: Widget {
             ShelfView(entry: entry)
                 .containerBackground(for: .widget) { Color("WidgetBackground") }
         }
-        .configurationDisplayName("Continue reading")
-        .description("The books that you read now.")
+        .configurationDisplayName(String(localized: "Continue reading"))
+        .description(String(localized: "The books that you read now."))
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -48,7 +48,7 @@ struct ShelfView: View {
         if entry.shelf.items.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Image(systemName: "books.vertical").font(.title2).foregroundStyle(Color("WidgetAccent"))
-                Text("Open a book in Asabunko to see it here.").font(.system(.footnote, design: .rounded))
+                Text(String(localized: "Open a book in Asabunko to see it here.")).font(.system(.footnote, design: .rounded))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         } else if family == .systemSmall, let item = entry.shelf.items.first {

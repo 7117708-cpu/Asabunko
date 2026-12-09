@@ -19,6 +19,18 @@ struct SourceListScreen: View {
         Array(Set(shown.map(\.language))).sorted { $0.localizedCompare($1) == .orderedAscending }
     }
 
+    /// The name of a source kind in the language of the device. SourceKind lives in AsaCore, so the names stay here.
+    private func kindName(_ kind: SourceKind?) -> String? {
+        switch kind {
+        case .opds: String(localized: "OPDS catalog")
+        case .lnreader: String(localized: "LNReader plugins")
+        case .aidoku: String(localized: "Aidoku sources")
+        case .paperback: String(localized: "Paperback extensions")
+        case .suwayomi: String(localized: "Suwayomi server")
+        case nil: nil
+        }
+    }
+
     var body: some View {
         List {
             if let fault {
@@ -34,7 +46,7 @@ struct SourceListScreen: View {
         }
         .asaForm()
         .asaScreen()
-        .navigationTitle(link.name ?? link.kind?.name ?? "Sources")
+        .navigationTitle(link.name ?? kindName(link.kind) ?? String(localized: "Sources"))
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $filter, prompt: "Name or language")
         .task { await load() }
@@ -64,7 +76,7 @@ struct SourceListScreen: View {
                 Button(link.kind == .suwayomi ? "Show" : "Install") {
                     working.insert(info.id)
                     Task {
-                        do { try await app.install(info, from: link) } catch { app.fault = "\(info.name) did not install: \(error.localizedDescription)" }
+                        do { try await app.install(info, from: link) } catch { app.fault = String(localized: "\(info.name) did not install: \(error.localizedDescription)") }
                         working.remove(info.id)
                     }
                 }
@@ -127,14 +139,23 @@ struct OnlineSourceScreen: View {
     @State private var settingsChanged = false
     @State private var generation = 0
 
-    enum Listing: String, CaseIterable { case popular = "Popular", latest = "Latest" }
+    enum Listing: String, CaseIterable {
+        case popular = "Popular", latest = "Latest"
+
+        var name: String {
+            switch self {
+            case .popular: String(localized: "Popular")
+            case .latest: String(localized: "Latest")
+            }
+        }
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 if searching.isEmpty, applied.isEmpty, source?.canShowLatest == true {
                     Picker("List", selection: $list) {
-                        ForEach(Listing.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                        ForEach(Listing.allCases, id: \.self) { Text($0.name).tag($0) }
                     }
                     .pickerStyle(.segmented)
                 }
@@ -372,7 +393,7 @@ struct OnlineSeriesScreen: View {
                                 do {
                                     try app.move(other.book, to: installed, details: details)
                                 } catch {
-                                    app.fault = "The book did not move: \(error.localizedDescription)"
+                                    app.fault = String(localized: "The book did not move: \(error.localizedDescription)")
                                 }
                             }
                             .font(Karla.font(15, .bold))
@@ -583,10 +604,10 @@ struct OnlineSeriesScreen: View {
         let name = app.library.installed.first { $0.id == hit.source }?.info.name ?? "Source"
         if let details = answers[hit.source] {
             let count = SourceChoice.distinctChapters(details.chapters)
-            return "\(name) · \(count == 1 ? "1 chapter" : "\(count) chapters")"
+            return "\(name) · \(count == 1 ? String(localized: "1 chapter") : String(localized: "\(count) chapters"))"
         }
-        if faults[hit.source] != nil { return "\(name) · no answer" }
-        return "\(name) · loading"
+        if faults[hit.source] != nil { return "\(name) · \(String(localized: "no answer"))" }
+        return "\(name) · \(String(localized: "loading"))"
     }
 
     /// The state of the download of a chapter: on the device, downloading, or waiting.
@@ -694,7 +715,7 @@ struct OnlineSeriesScreen: View {
         do {
             return try await app.add(details, from: installed, listed: listed)
         } catch {
-            app.fault = "The series was not added: \(error.localizedDescription)"
+            app.fault = String(localized: "The series was not added: \(error.localizedDescription)")
             return nil
         }
     }

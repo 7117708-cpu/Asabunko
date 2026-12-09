@@ -50,9 +50,9 @@ struct OptionRow: View {
     /// One number of a range. An empty field has no bound.
     private func bound(from: Bool, min: Double?, max: Double?, decimal: Bool) -> some View {
         let range: (Double?, Double?) = if case let .range(low, high) = value { (low, high) } else { (nil, nil) }
-        let hint = (from ? min : max).map { decimal ? String($0) : String(Int($0)) } ?? (from ? "From" : "To")
+        let hint = (from ? min : max).map { decimal ? String($0) : String(Int($0)) } ?? (from ? String(localized: "From") : String(localized: "To"))
         // LabeledContent puts the title of the filter before the name of each field.
-        return RangeBound(label: from ? "from" : "to", hint: hint, decimal: decimal, number: Binding(
+        return RangeBound(label: from ? String(localized: "from") : String(localized: "to"), hint: hint, decimal: decimal, number: Binding(
             get: { from ? range.0 : range.1 },
             set: { value = from ? .range(from: $0, to: range.1) : .range(from: range.0, to: $0) }))
     }

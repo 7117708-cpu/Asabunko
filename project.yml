@@ -52,6 +52,7 @@ targets:
     sources:
       - Widget
       - Shared
+      - App/Resources/Localizable.xcstrings
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.stivengjekaj.asabunko.widget

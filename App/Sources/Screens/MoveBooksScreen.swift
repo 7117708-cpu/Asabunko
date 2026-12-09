@@ -106,7 +106,7 @@ struct MoveBooksScreen: View {
         defer { finding = false }
         moved = nil
         guard let source = try? await app.load(installed) else {
-            app.fault = "\(installed.info.name) did not load."
+            app.fault = String(localized: "\(installed.info.name) did not load.")
             return
         }
         var found: [Book.ID: Match] = [:]

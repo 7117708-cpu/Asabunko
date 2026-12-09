@@ -120,7 +120,7 @@ struct DiscoverHero: View {
     private func content(_ shown: DiscoverFeed.Featured) -> some View {
         HStack(alignment: .bottom, spacing: 16) {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Popular now".uppercased())
+                Text(String(localized: "Popular now").uppercased())
                     .font(Karla.font(12, .bold))
                     .kerning(1.5)
                     .foregroundStyle(Palette.accent)

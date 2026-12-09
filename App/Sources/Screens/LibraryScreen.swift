@@ -51,7 +51,7 @@ struct LibraryScreen: View {
                 guard app.library.books.contains(where: { $0.origin != nil }) else { return }
                 let result = await app.refreshAll()
                 if result.added > 0 || result.failed > 0 {
-                    app.fault = "\(result.added) new chapter\(result.added == 1 ? "" : "s")." + (result.failed > 0 ? " \(result.failed) books did not update." : "")
+                    app.fault = (result.added == 1 ? String(localized: "1 new chapter.") : String(localized: "\(result.added) new chapters.")) + (result.failed > 0 ? " " + String(localized: "\(result.failed) books did not update.") : "")
                 }
             }
             .toolbar {
@@ -62,8 +62,8 @@ struct LibraryScreen: View {
                             Task {
                                 let result = await app.refreshAll()
                                 updating = false
-                                app.fault = result.added == 0 && result.failed == 0 ? "No new chapters."
-                                    : "\(result.added) new chapter\(result.added == 1 ? "" : "s")." + (result.failed > 0 ? " \(result.failed) books did not update." : "")
+                                app.fault = result.added == 0 && result.failed == 0 ? String(localized: "No new chapters.")
+                                    : (result.added == 1 ? String(localized: "1 new chapter.") : String(localized: "\(result.added) new chapters.")) + (result.failed > 0 ? " " + String(localized: "\(result.failed) books did not update.") : "")
                             }
                         } label: {
                             if updating { ProgressView() } else { Image(systemName: "arrow.clockwise") }
@@ -184,7 +184,7 @@ struct LibraryScreen: View {
 
     private var continueReading: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Continue reading")
+            sectionTitle(String(localized: "Continue reading"))
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(alignment: .top, spacing: 14) {
                     ForEach(app.library.continueReading) { book in
@@ -201,7 +201,7 @@ struct LibraryScreen: View {
     private var readList: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                sectionTitle("Read list")
+                sectionTitle(String(localized: "Read list"))
                 Spacer()
                 Menu {
                     ForEach(LibraryFilter.allCases, id: \.self) { filter in
@@ -217,13 +217,13 @@ struct LibraryScreen: View {
                 .accessibilityValue(filters.isEmpty ? "Off" : filters.map(\.name).sorted().joined(separator: ", "))
                 Menu {
                     Picker("Order", selection: $order) {
-                        ForEach(ReadListOrder.allCases, id: \.self) { Text($0.name).tag($0) }
+                        ForEach(ReadListOrder.allCases, id: \.self) { Text(orderName($0)).tag($0) }
                     }
                 } label: {
-                    Label(order.name, systemImage: "arrow.up.arrow.down").font(Karla.font(14, .bold))
+                    Label(orderName(order), systemImage: "arrow.up.arrow.down").font(Karla.font(14, .bold))
                 }
                 .accessibilityLabel("Order of the read list")
-                .accessibilityValue(order.name)
+                .accessibilityValue(orderName(order))
             }
             categoryChips
             let shown = visibleBooks
@@ -254,7 +254,7 @@ struct LibraryScreen: View {
     private var categoryChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip("All", selected: category == nil) { category = nil }
+                chip(String(localized: "All"), selected: category == nil) { category = nil }
                 ForEach(app.library.categories) { item in
                     chip(item.name, selected: category == item.id) { category = item.id }
                 }
@@ -270,6 +270,16 @@ struct LibraryScreen: View {
             }
         }
         .scrollClipDisabled()
+    }
+
+    /// The name of a read-list order in the language of the device. ReadListOrder lives in AsaCore, so the names stay here.
+    private func orderName(_ order: ReadListOrder) -> String {
+        switch order {
+        case .added: String(localized: "Date added")
+        case .lastRead: String(localized: "Last read")
+        case .title: String(localized: "Title")
+        case .unread: String(localized: "Unread first")
+        }
     }
 
     private func chip(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
@@ -340,7 +350,7 @@ struct LibraryScreen: View {
             switch result {
             case let .success(url?): sharing = SharedFile(url: url)
             case .success(nil): break
-            case let .failure(error): app.fault = "The file of \(book.title) was not made: \(error.localizedDescription)"
+            case let .failure(error): app.fault = String(localized: "The file of \(book.title) was not made: \(error.localizedDescription)")
             }
         }
     }
@@ -431,10 +441,10 @@ enum LibraryFilter: String, CaseIterable, Hashable {
 
     var name: String {
         switch self {
-        case .unread: "Unread"
-        case .downloaded: "On the device"
-        case .comics: "Comics"
-        case .novels: "Novels"
+        case .unread: String(localized: "Unread")
+        case .downloaded: String(localized: "On the device")
+        case .comics: String(localized: "Comics")
+        case .novels: String(localized: "Novels")
         }
     }
 

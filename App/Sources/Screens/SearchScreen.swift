@@ -75,7 +75,17 @@ struct SearchScreen: View {
     @AppStorage(RecentSearches.key) private var recentText = ""
     @FocusState private var focused: Bool
 
-    enum Kind: String, CaseIterable { case all = "All", comics = "Comics", novels = "Novels" }
+    enum Kind: String, CaseIterable {
+        case all = "All", comics = "Comics", novels = "Novels"
+
+        var name: String {
+            switch self {
+            case .all: String(localized: "All")
+            case .comics: String(localized: "Comics")
+            case .novels: String(localized: "Novels")
+            }
+        }
+    }
 
     private let columns = [GridItem(.adaptive(minimum: 104, maximum: 160), spacing: 16, alignment: .top)]
 
@@ -158,7 +168,7 @@ struct SearchScreen: View {
 
     private var kindPicker: some View {
         Picker("Kind", selection: $kind) {
-            ForEach(Kind.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+            ForEach(Kind.allCases, id: \.self) { Text($0.name).tag($0) }
         }
         .pickerStyle(.segmented)
     }

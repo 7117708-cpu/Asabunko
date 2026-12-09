@@ -96,10 +96,10 @@ final class DiscoverFeed {
         }
         let comics = mixed(popular.filter { !$0.0.info.novels }, limit: 24)
         let novels = mixed(popular.filter { $0.0.info.novels }, limit: 24)
-        if !comics.isEmpty { next.append(Row(id: "comics", title: "Popular comics", items: comics)) }
-        if !novels.isEmpty { next.append(Row(id: "novels", title: "Popular novels", items: novels)) }
+        if !comics.isEmpty { next.append(Row(id: "comics", title: String(localized: "Popular comics"), items: comics)) }
+        if !novels.isEmpty { next.append(Row(id: "novels", title: String(localized: "Popular novels"), items: novels)) }
         let updates = mixed(latest, limit: 24)
-        if !updates.isEmpty { next.append(Row(id: "latest", title: "New chapters", items: updates)) }
+        if !updates.isEmpty { next.append(Row(id: "latest", title: String(localized: "New chapters"), items: updates)) }
         for (source, items) in popular where popular.count > 1 {
             next.append(Row(id: "source:" + source.id, title: "Popular on \(source.info.name)", items: items))
         }

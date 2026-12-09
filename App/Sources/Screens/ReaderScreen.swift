@@ -195,7 +195,7 @@ struct PageReader: View {
                     // In a manga the first page is at the right.
                     .environment(\.layoutDirection, mode == .rightToLeft ? .rightToLeft : .leftToRight)
                     .accessibilityLabel("Page")
-                    .accessibilityValue("\(page + 1) of \(count)")
+                    .accessibilityValue(String(localized: "\(page + 1) of \(count)"))
                 }
                 Text(pageLabel)
                     .font(Karla.font(13, .medium))
@@ -212,7 +212,7 @@ struct PageReader: View {
     private var pageLabel: String {
         let pages = spreads.first { $0.contains(page) } ?? [page]
         let first = (pages.first ?? page) + 1, last = (pages.last ?? page) + 1
-        return first == last ? "\(first) of \(count)" : "\(first)-\(last) of \(count)"
+        return first == last ? String(localized: "\(first) of \(count)") : String(localized: "\(first)-\(last) of \(count)")
     }
 
     /// The fit, the crop, the pairs of pages, and the taps of the paged reader.
@@ -252,9 +252,9 @@ struct PageReader: View {
 extension ReadingMode {
     var name: String {
         switch self {
-        case .leftToRight: "Left to right"
-        case .rightToLeft: "Right to left"
-        case .vertical: "Vertical scroll"
+        case .leftToRight: String(localized: "Left to right")
+        case .rightToLeft: String(localized: "Right to left")
+        case .vertical: String(localized: "Vertical scroll")
         }
     }
 

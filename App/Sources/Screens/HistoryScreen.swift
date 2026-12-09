@@ -56,7 +56,7 @@ struct HistoryScreen: View {
     private func chapterTitle(_ entry: HistoryEntry, _ book: Book) -> String? {
         guard book.format == .novel || book.format == .series else { return nil }
         let title = app.novel(of: book)?.chapters[safe: entry.place]?.title
-        return title ?? "Chapter \(entry.place + 1)"
+        return title ?? String(localized: "Chapter \(entry.place + 1)")
     }
 
     private func row(_ entry: HistoryEntry, _ book: Book) -> some View {

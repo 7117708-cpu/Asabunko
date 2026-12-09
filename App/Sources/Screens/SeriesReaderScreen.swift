@@ -61,7 +61,7 @@ struct SeriesReaderScreen: View {
         guard let book, let novel, novel.chapters.indices.contains(chapter),
               let remote = novel.chapters[chapter].remote, let installed = app.installed(for: book), let origin = book.origin
         else {
-            fault = "The source of this series is not installed."
+            fault = String(localized: "The source of this series is not installed.")
             return
         }
         fault = nil
@@ -129,7 +129,7 @@ struct SeriesReaderScreen: View {
                         showChapters = false
                     } label: {
                         HStack {
-                            Text(item.title ?? "Chapter \(index + 1)").font(Karla.font(16, index == chapter ? .bold : .regular))
+                            Text(item.title ?? String(localized: "Chapter \(index + 1)")).font(Karla.font(16, index == chapter ? .bold : .regular))
                             Spacer()
                             if index == chapter { Image(systemName: "bookmark.fill").foregroundStyle(Palette.accent) }
                         }

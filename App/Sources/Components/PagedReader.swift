@@ -11,9 +11,9 @@ enum PageFit: String, CaseIterable, Sendable {
 
     var name: String {
         switch self {
-        case .screen: "Fit the screen"
-        case .width: "Fit the width"
-        case .height: "Fit the height"
+        case .screen: String(localized: "Fit the screen")
+        case .width: String(localized: "Fit the width")
+        case .height: String(localized: "Fit the height")
         }
     }
 }
@@ -29,9 +29,9 @@ enum TapZones: String, CaseIterable, Sendable {
 
     var name: String {
         switch self {
-        case .edges: "Left and right"
-        case .forward: "Forward at each edge"
-        case .off: "No turns"
+        case .edges: String(localized: "Left and right")
+        case .forward: String(localized: "Forward at each edge")
+        case .off: String(localized: "No turns")
         }
     }
 }

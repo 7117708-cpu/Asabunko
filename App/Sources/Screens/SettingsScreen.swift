@@ -47,7 +47,7 @@ struct SettingsScreen: View {
                     Toggle("Check in the background", isOn: Binding(get: { checks }, set: { on in
                         checks = on
                         ChapterChecks.schedule()
-                        if on { Task { if !(await ChapterChecks.askForNotifications()) { message = "Turn on the notifications of Asabunko in the Settings app to know about new chapters." } } }
+                        if on { Task { if !(await ChapterChecks.askForNotifications()) { message = String(localized: "Turn on the notifications of Asabunko in the Settings app to know about new chapters.") } } }
                     }))
                     Toggle("Download only on Wi-Fi", isOn: $wifiOnly)
                 } header: {
@@ -103,7 +103,7 @@ struct SettingsScreen: View {
                 Section("Licenses") {
                     Text("The code is under the GPL-3.0-or-later licence. Karla, the font of the app, is under the SIL Open Font License, Version 1.1. The archives open with libarchive, under the BSD License.")
                         .foregroundStyle(Palette.textSecondary)
-                    Button(showFontLicense ? "Hide the font license" : "Show the font license") {
+                    Button(showFontLicense ? String(localized: "Hide the font license") : String(localized: "Show the font license")) {
                         showFontLicense.toggle()
                     }
                     if showFontLicense {
@@ -131,9 +131,9 @@ struct SettingsScreen: View {
                 do {
                     pending = try Backup.decode(Data(contentsOf: url))
                 } catch Backup.Failure.newer {
-                    message = "A newer version of Asabunko made this backup. Update the app first."
+                    message = String(localized: "A newer version of Asabunko made this backup. Update the app first.")
                 } catch {
-                    message = "This file is not a backup of Asabunko."
+                    message = String(localized: "This file is not a backup of Asabunko.")
                 }
             }
             .confirmationDialog(
@@ -148,12 +148,12 @@ struct SettingsScreen: View {
                         let result = await app.restore(backup)
                         // An alert that comes while the dialog closes does not show, so it waits for the dialog.
                         try? await Task.sleep(for: .milliseconds(600))
-                        var text = "The backup is restored."
+                        var text = String(localized: "The backup is restored.")
                         if !result.skipped.isEmpty {
-                            text += "\n\nImport these books again, because their files are not on this device:\n" + result.skipped.joined(separator: "\n")
+                            text += "\n\n" + String(localized: "Import these books again, because their files are not on this device:") + "\n" + result.skipped.joined(separator: "\n")
                         }
                         if !result.sources.isEmpty {
-                            text += "\n\nThese sources did not download. Open Settings, Sources, and install them again when you have a network:\n" + result.sources.joined(separator: "\n")
+                            text += "\n\n" + String(localized: "These sources did not download. Open Settings, Sources, and install them again when you have a network:") + "\n" + result.sources.joined(separator: "\n")
                         }
                         message = text
                     }

@@ -31,7 +31,7 @@ struct SourcesHomeScreen: View {
                                 SourceIcon(url: installed.info.icon)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(installed.info.name).font(Karla.font(16, .bold))
-                                    Text(installed.info.language + (installed.info.novels ? " · Novels" : " · Comics"))
+                                    Text(installed.info.language + " · " + (installed.info.novels ? String(localized: "Novels") : String(localized: "Comics")))
                                         .font(Karla.font(12)).foregroundStyle(Palette.textSecondary)
                                 }
                             }
@@ -91,7 +91,7 @@ struct SourceRow: View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
                 Text(link.name ?? link.url.host ?? "Source").font(Karla.font(16, .bold))
-                Text((link.username.map { "\($0) at " } ?? "") + link.shortAddress)
+                Text((link.username.map { String(localized: "\($0) at ") } ?? "") + link.shortAddress)
                     .font(Karla.font(13)).foregroundStyle(Palette.textSecondary).lineLimit(1)
             }
         } icon: {
@@ -133,7 +133,7 @@ private struct DetectScreen: View {
                 if let kind = SourceKind.detect(data) {
                     app.learn(link.id, kind: kind, name: nil)
                 } else {
-                    fault = "The URL does not give an OPDS catalog or a source list that Asabunko knows."
+                    fault = String(localized: "The URL does not give an OPDS catalog or a source list that Asabunko knows.")
                 }
             } catch {
                 fault = error.localizedDescription
@@ -234,7 +234,7 @@ struct SourcesScreen: View {
         editing = false
         let list = app.saveSources(draft)
         draft = SourceList.format(list)
-        saved = "Saved \(list.count) source" + (list.count == 1 ? "" : "s") + "."
+        saved = String(localized: "Saved \(list.count) source\(list.count == 1 ? "" : "s").")
     }
 }
 
@@ -262,7 +262,7 @@ struct OPDSFeedScreen: View {
             }
         }
         .asaScreen()
-        .navigationTitle(results == nil ? (feed?.title ?? title) : "Results")
+        .navigationTitle(results == nil ? (feed?.title ?? title) : String(localized: "Results"))
         .navigationBarTitleDisplayMode(.inline)
         .modifier(SearchModifier(enabled: feed?.search != nil, query: $query, onSubmit: search, onClear: { results = nil }))
         .task { await load() }
@@ -343,7 +343,7 @@ struct OPDSFeedScreen: View {
             fault = nil
             if url == source.url { app.learn(source.id, kind: .opds, name: feed?.title) }
         } catch OPDSError.notAFeed {
-            fault = "The address does not give an OPDS feed. Check the URL of the catalog."
+            fault = String(localized: "The address does not give an OPDS feed. Check the URL of the catalog.")
         } catch {
             fault = error.localizedDescription
         }

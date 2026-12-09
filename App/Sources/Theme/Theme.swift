@@ -84,9 +84,9 @@ enum Appearance: String, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .system: "Device"
-        case .dark: "Warm dark"
-        case .paper: "Paper"
+        case .system: String(localized: "Device")
+        case .dark: String(localized: "Warm dark")
+        case .paper: String(localized: "Paper")
         }
     }
 

@@ -372,7 +372,7 @@ struct NovelReaderScreen: View {
                                 }
                             }
                         }
-                        .accessibilityLabel((mark.kind == .highlight ? "Highlight: " : "Bookmark: ") + mark.text)
+                        .accessibilityLabel(mark.kind == .highlight ? String(localized: "Highlight: \(mark.text)") : String(localized: "Bookmark: \(mark.text)"))
                     }
                     .onDelete { offsets in
                         let ids = Set(offsets.map { app.library.marks(of: bookID)[$0].id })

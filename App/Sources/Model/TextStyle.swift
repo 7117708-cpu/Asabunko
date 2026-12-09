@@ -8,8 +8,8 @@ struct TextStyle: Equatable {
         var id: String { rawValue }
         var name: String {
             switch self {
-            case .serif: "Serif"
-            case .sans: "Sans serif"
+            case .serif: String(localized: "Serif")
+            case .sans: String(localized: "Sans serif")
             case .karla: "Karla"
             }
         }
