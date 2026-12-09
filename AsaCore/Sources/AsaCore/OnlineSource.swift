@@ -118,6 +118,11 @@ public struct SourceInfo: Codable, Sendable, Hashable, Identifiable {
 public protocol OnlineSource: AnyObject, Sendable {
     var info: SourceInfo { get }
     var canShowLatest: Bool { get }
+    /// The named sections of the source, such as the lists of a manga source.
+    /// Empty when the source has no named sections.
+    var sections: [(id: String, name: String)] { get }
+    /// The page of one named section.
+    func page(section id: String, page: Int) async throws -> OnlinePage
     func popular(page: Int) async throws -> OnlinePage
     func latest(page: Int) async throws -> OnlinePage
     func search(_ query: String, page: Int) async throws -> OnlinePage
@@ -150,6 +155,10 @@ public protocol OnlineSource: AnyObject, Sendable {
 /// A source with no filters, no settings, and no settings form.
 extension OnlineSource {
     public func filterOptions() async -> [SourceOption] { [] }
+    public var sections: [(id: String, name: String)] { [] }
+    public func page(section id: String, page: Int) async throws -> OnlinePage {
+        OnlinePage(items: [], hasMore: false)
+    }
     public func browse(page: Int, query: String, filters: [String: OptionValue]) async throws -> OnlinePage {
         query.isEmpty ? try await popular(page: page) : try await search(query, page: page)
     }
