@@ -23,6 +23,7 @@ struct LibraryScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     greeting
+                    localFilesLink
                     if query.isEmpty {
                         if !app.library.shownUpdates.isEmpty { updatesLink }
                         if !app.library.shownHistory.isEmpty { historyLink }
@@ -122,6 +123,32 @@ struct LibraryScreen: View {
                 Text("The book and its progress leave the library. A file that you imported stays where it is.")
             }
         }
+    }
+
+    /// The local files of the device, built in like Aidoku's local files source:
+    /// no source to install, the app opens and the files are here.
+    private var localFilesLink: some View {
+        NavigationLink {
+            LocalFilesScreen()
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "folder").font(.system(size: 20)).foregroundStyle(Palette.accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("本地文件").font(Karla.font(16, .bold)).foregroundStyle(Palette.textPrimary)
+                    Text(localFilesSubtitle).font(Karla.font(13)).foregroundStyle(Palette.textSecondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(Palette.textSecondary)
+            }
+            .padding(14)
+            .card()
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var localFilesSubtitle: String {
+        let count = app.library.books.count { $0.origin == nil }
+        return count == 0 ? "读取本地文件" : "已导入 \(count) 本"
     }
 
     /// The chapters that the user opened, the newest first.
@@ -527,3 +554,4 @@ struct CategoriesSheet: View {
         name = ""
     }
 }
+
