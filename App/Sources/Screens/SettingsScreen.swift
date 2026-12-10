@@ -23,7 +23,7 @@ struct SettingsScreen: View {
         NavigationStack {
             List {
                 // The app's own brand card at the top, like the banner card
-                // at the top of Aidoku's Settings — but only Asabunko's name
+                // at the top of Aidoku's Settings — but only the app's own name
                 // and version, no recap or promotion.
                 Section {
                     HStack(spacing: 12) {
@@ -33,7 +33,7 @@ struct SettingsScreen: View {
                             .frame(width: 52, height: 52)
                             .background(Palette.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Asabunko")
+                            Text("焦玛多点糖")
                                 .font(Karla.font(20, .bold))
                             Text("Version \(AppInfo.version)")
                                 .font(.footnote)
@@ -165,16 +165,32 @@ private struct NewChaptersSettingsView: View {
     }
 }
 
-/// The look of the app: the appearance picker, on its own page
-/// like Aidoku's Appearance page.
+/// The look of the app: follow the device or pick a theme, on its own page
+/// like Aidoku's Appearance page, which has a system toggle and a light/dark choice.
 private struct LookSettingsView: View {
     @AppStorage(Appearance.key) private var appearance = Appearance.system
+    /// The last theme the user picked by hand, so turning off "Use System Appearance"
+    /// goes back to it instead of always landing on Paper.
+    @AppStorage("appearance.manual") private var manual = Appearance.paper
 
     var body: some View {
         List {
             Section {
-                Picker("Appearance", selection: $appearance) {
-                    ForEach(Appearance.allCases) { Text($0.name).tag($0) }
+                Toggle("Use System Appearance", isOn: Binding(
+                    get: { appearance == .system },
+                    set: { on in
+                        if on { appearance = .system } else { appearance = manual }
+                    }
+                ))
+                if appearance != .system {
+                    Picker("Appearance", selection: Binding(
+                        get: { appearance },
+                        set: { appearance = $0; manual = $0 }
+                    )) {
+                        Text(Appearance.paper.name).tag(Appearance.paper)
+                        Text(Appearance.dark.name).tag(Appearance.dark)
+                    }
+                    .pickerStyle(.segmented)
                 }
             }
         }
@@ -187,11 +203,27 @@ private struct LookSettingsView: View {
 }
 
 /// The reader: the reading mode and the switches for the screen and private reading,
-/// on their own page like Aidoku's Reader page.
+/// on their own page like Aidoku's Reader page. The page layout below is the same
+/// set of choices as the menu in the reader itself, so changing it here takes
+/// effect in the reader right away.
 private struct ReaderSettingsView: View {
     @Environment(AppModel.self) private var app
     @AppStorage(ReaderSettings.keepAwakeKey) private var keepAwake = true
     @AppStorage(AppModel.privateReadingKey) private var privateReading = false
+    @AppStorage(PageLayout.fitKey) private var fit = PageFit.screen
+    @AppStorage(PageLayout.cropKey) private var crop = false
+    @AppStorage(PageLayout.spreadsKey) private var twoPages = true
+    @AppStorage(PageLayout.shiftKey) private var shift = false
+    @AppStorage(PageLayout.tapsKey) private var taps = TapZones.edges
+
+    /// A section header in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the headers look big and dark.
+    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
 
     var body: some View {
         List {
@@ -201,6 +233,19 @@ private struct ReaderSettingsView: View {
                 }
                 Toggle("Keep the screen on", isOn: $keepAwake)
                 Toggle("Private reading", isOn: $privateReading)
+            }
+            Section {
+                Picker("Fit", selection: $fit) {
+                    ForEach(PageFit.allCases, id: \.self) { Text($0.name).tag($0) }
+                }
+                Toggle("Crop the borders", isOn: $crop)
+                Toggle("Two pages on a wide screen", isOn: $twoPages)
+                if twoPages { Toggle("Move the pairs by one page", isOn: $shift) }
+                Picker("Taps at the edges", selection: $taps) {
+                    ForEach(TapZones.allCases, id: \.self) { Text($0.name).tag($0) }
+                }
+            } header: {
+                sectionHeader("Page layout")
             }
         }
         .listStyle(.insetGrouped)
@@ -237,7 +282,7 @@ private struct BackupSettingsView: View {
             isPresented: Binding(get: { exporting != nil }, set: { if !$0 { exporting = nil } }),
             document: exporting, contentType: .json,
             // The time is in the name, so a new backup does not take the place of an older one.
-            defaultFilename: "Asabunko " + Self.stamp.string(from: .now)
+            defaultFilename: "焦玛多点糖 " + Self.stamp.string(from: .now)
         ) { _ in exporting = nil }
         .fileImporter(isPresented: $restoring, allowedContentTypes: [.json]) { result in
             guard case let .success(url) = result else { return }

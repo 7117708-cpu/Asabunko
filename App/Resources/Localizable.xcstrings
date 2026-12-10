@@ -849,7 +849,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "裁剪边框"
+            "value": "裁剪边缘"
           }
         }
       }
@@ -1025,7 +1025,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅在 Wi-Fi 下下载"
+            "value": "仅在 Wi-Fi 下载"
           }
         }
       }
@@ -1905,7 +1905,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "跨页错开一页"
+            "value": "页面偏移"
           }
         }
       }
@@ -2545,7 +2545,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "私密阅读"
+            "value": "隐身模式"
           }
         }
       }
@@ -4049,7 +4049,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "宽屏双页显示"
+            "value": "宽屏双页"
           }
         }
       }
@@ -4098,6 +4098,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "更新"
+          }
+        }
+      }
+    },
+    "Use System Appearance": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用系统外观"
           }
         }
       }
