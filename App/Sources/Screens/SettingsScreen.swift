@@ -17,14 +17,43 @@ struct SettingsScreen: View {
     @AppStorage(ChapterChecks.enabledKey) private var checks = false
     @AppStorage(ChapterChecks.wifiKey) private var wifiOnly = false
 
+    /// A section header in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the headers look big and dark.
+    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
+
     var body: some View {
         NavigationStack {
-            Form {
+            List {
+                // The app's own brand card at the top, like the banner card
+                // at the top of Aidoku's Settings — but only Asabunko's name
+                // and version, no recap or promotion.
+                Section {
+                    HStack(spacing: 12) {
+                        Image(systemName: "books.vertical.fill")
+                            .font(.system(size: 22, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 52, height: 52)
+                            .background(Palette.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Asabunko")
+                                .font(Karla.font(20, .bold))
+                            Text("Version \(AppInfo.version)")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
                 if app.libraryLocked {
                     Section {
                         Button("Start a new library", role: .destructive) { startingOver = true }
                     } header: {
-                        Text("The library did not load")
+                        sectionHeader("The library did not load")
                     }
                 }
                 Section {
@@ -69,12 +98,14 @@ struct SettingsScreen: View {
                     }))
                     Toggle("Download only on Wi-Fi", isOn: $wifiOnly)
                 } header: {
-                    Text("New chapters")
+                    sectionHeader("New chapters")
                 }
-                Section("Look") {
+                Section {
                     Picker("Appearance", selection: $appearance) {
                         ForEach(Appearance.allCases) { Text($0.name).tag($0) }
                     }
+                } header: {
+                    sectionHeader("Look")
                 }
                 Section {
                     Picker("Reading mode", selection: Binding(get: { app.library.defaultMode }, set: { app.setDefaultMode($0) })) {
@@ -83,7 +114,7 @@ struct SettingsScreen: View {
                     Toggle("Keep the screen on", isOn: $keepAwake)
                     Toggle("Private reading", isOn: $privateReading)
                 } header: {
-                    Text("Reader")
+                    sectionHeader("Reader")
                 }
                 Section {
                     Button("Save a backup") {
@@ -91,7 +122,7 @@ struct SettingsScreen: View {
                     }
                     Button("Restore a backup") { restoring = true }
                 } header: {
-                    Text("Backup")
+                    sectionHeader("Backup")
                 }
                 Section {
                     if let newer {
@@ -120,9 +151,9 @@ struct SettingsScreen: View {
                     }
                     LabeledContent("Version", value: AppInfo.version)
                 } header: {
-                    Text("About")
+                    sectionHeader("About")
                 }
-                Section("Licenses") {
+                Section {
                     Text("The code is under the GPL-3.0-or-later licence. Karla, the font of the app, is under the SIL Open Font License, Version 1.1. The archives open with libarchive, under the BSD License.")
                         .foregroundStyle(Palette.textSecondary)
                     Button(showFontLicense ? String(localized: "Hide the font license") : String(localized: "Show the font license")) {
@@ -134,8 +165,11 @@ struct SettingsScreen: View {
                             .foregroundStyle(Palette.textSecondary)
                             .textSelection(.enabled)
                     }
+                } header: {
+                    sectionHeader("Licenses")
                 }
             }
+            .listStyle(.insetGrouped)
             .asaForm()
             .asaScreen()
             .navigationTitle("Settings")
