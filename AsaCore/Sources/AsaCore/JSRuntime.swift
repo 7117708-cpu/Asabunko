@@ -16,7 +16,7 @@ public enum JSRuntimeError: Error, Equatable, LocalizedError {
         switch self {
         case let .script(message): "The source failed: \(message)"
         case .timeout: "The source did not answer in time."
-        case let .badAnswer(message): "The source gave an answer that Asabunko cannot read: \(message)"
+        case let .badAnswer(message): "The source gave an answer that 焦玛多点糖 cannot read: \(message)"
         }
     }
 }
@@ -31,7 +31,7 @@ public final class JSRuntime: @unchecked Sendable {
     public var timeout: TimeInterval = 60
 
     public init(name: String, fetcher: @escaping Fetcher) throws {
-        self.queue = DispatchQueue(label: "io.github.stivengjekaj.asabunko.js.\(name)")
+        self.queue = DispatchQueue(label: "com.jiaomaduodiantang.app.js.\(name)")
         self.fetcher = fetcher
         guard let context = JSContext() else { throw JSRuntimeError.script("No JavaScript context") }
         self.context = context

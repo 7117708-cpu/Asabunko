@@ -179,7 +179,7 @@ extension AppModel {
                 return request
             }
         default:
-            throw JSRuntimeError.script("Asabunko cannot run this kind of source.")
+            throw JSRuntimeError.script("焦玛多点糖 cannot run this kind of source.")
         }
         return source
     }

@@ -36,7 +36,7 @@ enum Network {
 
 /// The passwords of the servers and the tokens of the trackers. They stay on this device and are not in a backup.
 enum Keychain {
-    private static let service = "io.github.stivengjekaj.asabunko.servers"
+    private static let service = "com.jiaomaduodiantang.app.servers"
 
     static func password(for id: UUID) -> String? { secret(id.uuidString) }
 

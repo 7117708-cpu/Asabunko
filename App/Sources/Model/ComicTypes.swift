@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 enum ComicTypes {
     static let all: [UTType] = {
         let declared = ["cbz", "cbr", "cb7", "cbt", "rar", "7z", "fb2", "mobi", "azw3"].map {
-            UTType(exportedAs: "io.github.stivengjekaj.asabunko.\($0)")
+            UTType(exportedAs: "com.jiaomaduodiantang.\($0)")
         }
         return declared + [.zip, UTType("vnd.comicbook-zip"), UTType("vnd.comicbook-rar"), UTType("public.tar-archive"), .epub, .pdf, .plainText, .html, .folder].compactMap { $0 }
     }()

@@ -263,7 +263,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "有些源在列表中标为成人向。开启此项之前，Asabunko 不会安装或显示这些源。"
+            "value": "有些源在列表中标为成人向。开启此项之前，焦玛多点糖 不会安装或显示这些源。"
           }
         }
       }
@@ -359,7 +359,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请在“设置 > 源”里添加源列表。Asabunko 会安装其中的源，热门作品会显示在这里。"
+            "value": "请在“设置 > 源”里添加源列表。焦玛多点糖 会安装其中的源，热门作品会显示在这里。"
           }
         }
       }
@@ -433,7 +433,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asabunko"
+            "value": "焦玛多点糖"
           }
         }
       }
@@ -449,7 +449,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asabunko 无法执行此操作。"
+            "value": "焦玛多点糖 无法执行此操作。"
           }
         }
       }
@@ -465,7 +465,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asabunko 无法读取这本书的文件。"
+            "value": "焦玛多点糖 无法读取这本书的文件。"
           }
         }
       }
@@ -481,7 +481,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "图书馆文件无法读取时，Asabunko 不会保存，文件保持原样。请在下方恢复备份，或新建一个空图书馆。旧文件的副本会保留下来。"
+            "value": "图书馆文件无法读取时，焦玛多点糖 不会保存，文件保持原样。请在下方恢复备份，或新建一个空图书馆。旧文件的副本会保留下来。"
           }
         }
       }
@@ -497,7 +497,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asabunko 把你的书保存在本设备上，没有账号，也不收集数据。应用会向 GitHub 查询最新版本。"
+            "value": "焦玛多点糖 把你的书保存在本设备上，没有账号，也不收集数据。应用会向 GitHub 查询最新版本。"
           }
         }
       }
@@ -2481,7 +2481,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每行粘贴一个 URL。Asabunko 会识别每个源的类型。"
+            "value": "每行粘贴一个 URL。焦玛多点糖 会识别每个源的类型。"
           }
         }
       }
@@ -2497,7 +2497,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "粘贴目录和源列表的 URL。Asabunko 会根据本设备的语言安装各列表里的源。搜索和发现会使用所有已安装的源。"
+            "value": "粘贴目录和源列表的 URL。焦玛多点糖 会根据本设备的语言安装各列表里的源。搜索和发现会使用所有已安装的源。"
           }
         }
       }
@@ -2977,7 +2977,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "搜索会查询你已安装的源。在“设置 > 源”里添加源列表，Asabunko 会安装其中的源。"
+            "value": "搜索会查询你已安装的源。在“设置 > 源”里添加源列表，焦玛多点糖 会安装其中的源。"
           }
         }
       }
@@ -4065,7 +4065,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "输入标题并点搜索，Asabunko 会同时查询你的 %lld 个源。"
+            "value": "输入标题并点搜索，焦玛多点糖 会同时查询你的 %lld 个源。"
           }
         }
       }
@@ -4771,7 +4771,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这个网址没有提供 Asabunko 支持的 OPDS 目录或源列表。"
+            "value": "这个网址没有提供 焦玛多点糖 支持的 OPDS 目录或源列表。"
           }
         }
       }
@@ -4791,7 +4791,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请在系统设置里开启 Asabunko 的通知，以便及时收到新章节提醒。"
+            "value": "请在系统设置里开启 焦玛多点糖 的通知，以便及时收到新章节提醒。"
           }
         }
       }
@@ -4801,7 +4801,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这个备份来自更新版本的 Asabunko，请先更新应用。"
+            "value": "这个备份来自更新版本的 焦玛多点糖，请先更新应用。"
           }
         }
       }
@@ -4811,7 +4811,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这个文件不是 Asabunko 的备份。"
+            "value": "这个文件不是 焦玛多点糖 的备份。"
           }
         }
       }
@@ -4991,7 +4991,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Asabunko 里打开一本书，就能在这里看到。"
+            "value": "在 焦玛多点糖 里打开一本书，就能在这里看到。"
           }
         }
       }

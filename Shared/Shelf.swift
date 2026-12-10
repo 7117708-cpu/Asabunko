@@ -15,7 +15,7 @@ struct Shelf: Codable, Equatable {
 
     var items: [Item] = []
 
-    static let group = "group.io.github.stivengjekaj.asabunko"
+    static let group = "group.com.jiaomaduodiantang.app"
     static let widgetKind = "ContinueReading"
 
     static var folder: URL? {

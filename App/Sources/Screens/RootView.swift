@@ -17,7 +17,7 @@ struct RootView: View {
         .onChange(of: app.openRequest) { _, id in if id != nil { tab = 0 } }
         .overlay(alignment: .bottom) { BrowserCheckBanner() }
         // A fault of any tab shows here, so that it shows on each tab.
-        .alert("Asabunko", isPresented: Binding(get: { app.fault != nil }, set: { if !$0 { app.fault = nil } })) {
+        .alert("焦玛多点糖", isPresented: Binding(get: { app.fault != nil }, set: { if !$0 { app.fault = nil } })) {
             Button("OK") { app.fault = nil }
         } message: {
             Text(app.fault ?? "")

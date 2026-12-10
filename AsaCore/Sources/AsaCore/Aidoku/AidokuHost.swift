@@ -83,7 +83,7 @@ final class AidokuHost: @unchecked Sendable {
     private var printed: [String] = []
 
     init(name: String, wasm: Data, defaults: AidokuDefaults, fetcher: @escaping Fetcher) throws {
-        self.queue = DispatchQueue(label: "io.github.stivengjekaj.asabunko.aidoku.\(name)")
+        self.queue = DispatchQueue(label: "com.jiaomaduodiantang.app.aidoku.\(name)")
         self.fetcher = fetcher
         self.defaults = defaults
         let bytes = [UInt8](wasm)

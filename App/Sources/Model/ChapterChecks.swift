@@ -7,7 +7,7 @@ import UserNotifications
 /// The checks for new chapters in the background, and the notifications of their results.
 /// iOS chooses the time of each check. The app asks for one hour after the last check at the earliest.
 enum ChapterChecks {
-    static let identifier = "io.github.stivengjekaj.asabunko.check"
+    static let identifier = "com.jiaomaduodiantang.app.check"
     static let enabledKey = "checks.background"
     static let wifiKey = "downloads.wifiOnly"
 
@@ -72,7 +72,7 @@ final class NetworkKind: @unchecked Sendable {
             let wifi = path.status == .satisfied && !path.isExpensive && (path.usesInterfaceType(.wifi) || path.usesInterfaceType(.wiredEthernet))
             self?.lock.withLock { self?.wifi = wifi }
         }
-        monitor.start(queue: DispatchQueue(label: "asabunko.network-kind"))
+        monitor.start(queue: DispatchQueue(label: "jiaomaduodiantang.network-kind"))
     }
 
     var isWiFi: Bool { lock.withLock { wifi } }

@@ -4,7 +4,7 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>io.github.stivengjekaj.asabunko.check</string>
+		<string>com.jiaomaduodiantang.app.check</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>
@@ -13,7 +13,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Asabunko</string>
+	<string>焦玛多点糖</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -32,7 +32,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>io.github.stivengjekaj.asabunko</string>
+			<string>com.jiaomaduodiantang.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>asabunko</string>
@@ -51,7 +51,7 @@
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>vnd.comicbook-zip</string>
-				<string>io.github.stivengjekaj.asabunko.cbz</string>
+				<string>com.jiaomaduodiantang.cbz</string>
 			</array>
 		</dict>
 		<dict>
@@ -64,7 +64,7 @@
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>vnd.comicbook-rar</string>
-				<string>io.github.stivengjekaj.asabunko.cbr</string>
+				<string>com.jiaomaduodiantang.cbr</string>
 			</array>
 		</dict>
 		<dict>
@@ -76,7 +76,7 @@
 			<string>Default</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>io.github.stivengjekaj.asabunko.cb7</string>
+				<string>com.jiaomaduodiantang.cb7</string>
 			</array>
 		</dict>
 		<dict>
@@ -88,7 +88,7 @@
 			<string>Default</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>io.github.stivengjekaj.asabunko.cbt</string>
+				<string>com.jiaomaduodiantang.cbt</string>
 			</array>
 		</dict>
 		<dict>
@@ -100,7 +100,7 @@
 			<string>Default</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>io.github.stivengjekaj.asabunko.rar</string>
+				<string>com.jiaomaduodiantang.rar</string>
 			</array>
 		</dict>
 		<dict>
@@ -112,7 +112,7 @@
 			<string>Default</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>io.github.stivengjekaj.asabunko.7z</string>
+				<string>com.jiaomaduodiantang.7z</string>
 			</array>
 		</dict>
 		<dict>
@@ -124,7 +124,7 @@
 			<string>Default</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>io.github.stivengjekaj.asabunko.fb2</string>
+				<string>com.jiaomaduodiantang.fb2</string>
 			</array>
 		</dict>
 		<dict>
@@ -136,7 +136,7 @@
 			<string>Default</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>io.github.stivengjekaj.asabunko.mobi</string>
+				<string>com.jiaomaduodiantang.mobi</string>
 			</array>
 		</dict>
 		<dict>
@@ -148,7 +148,7 @@
 			<string>Default</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>io.github.stivengjekaj.asabunko.azw3</string>
+				<string>com.jiaomaduodiantang.azw3</string>
 			</array>
 		</dict>
 		<dict>
@@ -207,7 +207,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>io.github.stivengjekaj.asabunko.cbz</string>
+			<string>com.jiaomaduodiantang.cbz</string>
 			<key>UTTypeDescription</key>
 			<string>Comic book archive (ZIP)</string>
 			<key>UTTypeConformsTo</key>
@@ -225,7 +225,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>io.github.stivengjekaj.asabunko.cbr</string>
+			<string>com.jiaomaduodiantang.cbr</string>
 			<key>UTTypeDescription</key>
 			<string>Comic book archive (RAR)</string>
 			<key>UTTypeConformsTo</key>
@@ -243,7 +243,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>io.github.stivengjekaj.asabunko.cb7</string>
+			<string>com.jiaomaduodiantang.cb7</string>
 			<key>UTTypeDescription</key>
 			<string>Comic book archive (7z)</string>
 			<key>UTTypeConformsTo</key>
@@ -261,7 +261,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>io.github.stivengjekaj.asabunko.cbt</string>
+			<string>com.jiaomaduodiantang.cbt</string>
 			<key>UTTypeDescription</key>
 			<string>Comic book archive (TAR)</string>
 			<key>UTTypeConformsTo</key>
@@ -279,7 +279,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>io.github.stivengjekaj.asabunko.rar</string>
+			<string>com.jiaomaduodiantang.rar</string>
 			<key>UTTypeDescription</key>
 			<string>RAR archive</string>
 			<key>UTTypeConformsTo</key>
@@ -297,7 +297,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>io.github.stivengjekaj.asabunko.7z</string>
+			<string>com.jiaomaduodiantang.7z</string>
 			<key>UTTypeDescription</key>
 			<string>7z archive</string>
 			<key>UTTypeConformsTo</key>
@@ -315,7 +315,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>io.github.stivengjekaj.asabunko.fb2</string>
+			<string>com.jiaomaduodiantang.fb2</string>
 			<key>UTTypeDescription</key>
 			<string>FictionBook</string>
 			<key>UTTypeConformsTo</key>
@@ -333,7 +333,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>io.github.stivengjekaj.asabunko.mobi</string>
+			<string>com.jiaomaduodiantang.mobi</string>
 			<key>UTTypeDescription</key>
 			<string>Mobipocket book</string>
 			<key>UTTypeConformsTo</key>
@@ -352,7 +352,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>io.github.stivengjekaj.asabunko.azw3</string>
+			<string>com.jiaomaduodiantang.azw3</string>
 			<key>UTTypeDescription</key>
 			<string>Kindle book</string>
 			<key>UTTypeConformsTo</key>
@@ -377,7 +377,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Asabunko opens the catalogs of the servers on your network, such as Komga or Kavita.</string>
+	<string>焦玛多点糖 opens the catalogs of the servers on your network, such as Komga or Kavita.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
