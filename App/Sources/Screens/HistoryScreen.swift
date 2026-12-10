@@ -10,7 +10,7 @@ struct HistoryScreen: View {
     var body: some View {
         List {
             ForEach(days, id: \.day) { group in
-                Section(group.day.formatted(.dateTime.weekday(.wide).day().month(.wide))) {
+                Section {
                     ForEach(group.entries) { entry in
                         if let book = app.book(entry.book) { row(entry, book) }
                     }
@@ -18,10 +18,18 @@ struct HistoryScreen: View {
                         let ids = Set(offsets.map { group.entries[$0].id })
                         app.changeLibrary { $0.history.removeAll { ids.contains($0.id) } }
                     }
+                } header: {
+                    Text(group.day.formatted(.dateTime.weekday(.wide).day().month(.wide)))
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(.primary)
+                        .textCase(.none)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
                 }
             }
         }
         .asaForm()
+        .listStyle(.grouped)
+        .listSectionSpacing(10)
         .asaScreen()
         .navigationTitle("History")
         .navigationBarTitleDisplayMode(.inline)

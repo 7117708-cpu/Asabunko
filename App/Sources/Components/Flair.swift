@@ -195,7 +195,7 @@ struct CoverRow<Item: Identifiable, Destination: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
-                .font(Karla.font(19, .bold))
+                .font(.title3.weight(.semibold))
                 .padding(.horizontal, gutter)
                 .accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal, showsIndicators: false) {

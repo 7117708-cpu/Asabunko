@@ -315,7 +315,7 @@ struct LibraryScreen: View {
 
     private func sectionTitle(_ text: String) -> some View {
         Text(text)
-            .font(Karla.font(19, .bold))
+            .font(.title3.weight(.semibold))
             .accessibilityAddTraits(.isHeader)
     }
 

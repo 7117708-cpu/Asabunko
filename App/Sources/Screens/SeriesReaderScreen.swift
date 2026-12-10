@@ -138,6 +138,7 @@ struct SeriesReaderScreen: View {
                     .id(index)
                 }
                 .asaForm()
+                .listStyle(.plain)
                 .onAppear { proxy.scrollTo(chapter, anchor: .center) }
             }
             .navigationTitle("Chapters")
