@@ -6,6 +6,15 @@ struct SourcesHomeScreen: View {
     @Environment(AppModel.self) private var app
     @AppStorage("browse.adult") private var adult = false
 
+    /// A section header in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the headers look big and dark.
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
+
     var body: some View {
         List {
             Section {
@@ -39,20 +48,23 @@ struct SourcesHomeScreen: View {
                         }
                     }
                 } header: {
-                    Text("Installed (\(app.library.installed.count))")
+                    sectionHeader("Installed (\(app.library.installed.count))")
                 }
             }
             ForEach(groups, id: \.title) { group in
-                Section(group.title) {
+                Section {
                     ForEach(group.links) { link in
                         NavigationLink { destination(link) } label: { SourceRow(link: link) }
                     }
+                } header: {
+                    sectionHeader(group.title)
                 }
             }
             Section {
                 Toggle("Show sources for adults", isOn: $adult)
             }
         }
+        .listStyle(.insetGrouped)
         .asaForm()
         .asaScreen()
         .navigationTitle("Sources")

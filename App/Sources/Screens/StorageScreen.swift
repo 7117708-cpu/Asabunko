@@ -9,13 +9,22 @@ struct StorageScreen: View {
     @State private var counts: [Book.ID: Int] = [:]
     @State private var clearing = false
 
+    /// A section header in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the headers look big and dark.
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
+
     var body: some View {
         List {
             Section {
                 LabeledContent("Downloads", value: format(sizes.values.reduce(0, +)))
                 Button("Remove all downloads", role: .destructive) { clearing = true }.disabled(sizes.isEmpty)
             }
-            Section("Books") {
+            Section {
                 ForEach(books) { book in
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
@@ -36,8 +45,11 @@ struct StorageScreen: View {
                     .padding(.vertical, 4)
                     .accessibilityElement(children: .contain)
                 }
+            } header: {
+                sectionHeader("Books")
             }
         }
+        .listStyle(.insetGrouped)
         .asaForm()
         .asaScreen()
         .navigationTitle("Storage")

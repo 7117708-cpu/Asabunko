@@ -11,13 +11,31 @@ struct MoveBooksScreen: View {
     @State private var finding = false
     @State private var moved: Int?
 
+    /// A section header in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the headers look big and dark.
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
+
+    /// A section footer in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the footers look big and dark.
+    private func sectionFooter(_ text: String) -> some View {
+        Text(text)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
+
     struct Match {
         var details: OnlineDetails?
         var use: Bool
     }
 
     var body: some View {
-        Form {
+        List {
             Section {
                 ForEach(books) { book in
                     Button {
@@ -35,11 +53,11 @@ struct MoveBooksScreen: View {
                     }
                 }
             } header: {
-                Text("Books")
+                sectionHeader("Books")
             } footer: {
-                Text("Choose the books to move.")
+                sectionFooter("Choose the books to move.")
             }
-            Section("To") {
+            Section {
                 Picker("Source", selection: $target) {
                     Text("Choose a source").tag(InstalledSource.ID?.none)
                     ForEach(app.library.installed) { installed in Text(installed.info.name).tag(Optional(installed.id)) }
@@ -47,6 +65,8 @@ struct MoveBooksScreen: View {
                 .onChange(of: target) { matches = [:] }
                 Button("Find the titles") { Task { await find() } }
                     .disabled(chosen.isEmpty || target == nil || finding)
+            } header: {
+                sectionHeader("To")
             }
             if finding { Section { ProgressView("Searching") } }
             if !matches.isEmpty {
@@ -57,11 +77,12 @@ struct MoveBooksScreen: View {
                     Button("Move \(usable.count) book\(usable.count == 1 ? "" : "s")") { move() }
                         .disabled(usable.isEmpty)
                 } header: {
-                    Text("Matches")
+                    sectionHeader("Matches")
                 }
             }
             if let moved { Section { Text("\(moved) book\(moved == 1 ? "" : "s") moved.") } }
         }
+        .listStyle(.insetGrouped)
         .asaForm()
         .asaScreen()
         .navigationTitle("Move books")

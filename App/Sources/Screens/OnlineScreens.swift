@@ -11,6 +11,15 @@ struct SourceListScreen: View {
     @State private var working: Set<String> = []
     @AppStorage("browse.adult") private var adult = false
 
+    /// A section header in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the headers look big and dark.
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
+
     private var shown: [SourceInfo] {
         (sources ?? []).filter { (adult || !$0.adult) && (filter.isEmpty || $0.name.localizedCaseInsensitiveContains(filter) || $0.language.localizedCaseInsensitiveContains(filter)) }
     }
@@ -39,11 +48,14 @@ struct SourceListScreen: View {
                 ProgressView().frame(maxWidth: .infinity)
             }
             ForEach(languages, id: \.self) { language in
-                Section(language.isEmpty ? "Other" : language) {
+                Section {
                     ForEach(shown.filter { $0.language == language }) { info in row(info) }
+                } header: {
+                    sectionHeader(language.isEmpty ? "Other" : language)
                 }
             }
         }
+        .listStyle(.insetGrouped)
         .asaForm()
         .asaScreen()
         .navigationTitle(link.name ?? kindName(link.kind) ?? String(localized: "Sources"))

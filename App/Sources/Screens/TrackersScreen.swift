@@ -6,9 +6,10 @@ import SwiftUI
 /// so the user registers a client and gives its ID here.
 struct TrackersScreen: View {
     var body: some View {
-        Form {
+        List {
             ForEach(TrackerKind.allCases) { kind in TrackerSection(kind: kind) }
         }
+        .listStyle(.insetGrouped)
         .asaForm()
         .asaScreen()
         .navigationTitle("Trackers")
@@ -23,6 +24,24 @@ private struct TrackerSection: View {
     @AppStorage private var clientID: String
     @State private var signedIn: Bool
     @State private var working = false
+
+    /// A section header in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the headers look big and dark.
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
+
+    /// A section footer in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the footers look big and dark.
+    private func sectionFooter(_ text: String) -> some View {
+        Text(text)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
 
     init(kind: TrackerKind) {
         self.kind = kind
@@ -54,9 +73,9 @@ private struct TrackerSection: View {
                 .disabled(clientID.trimmingCharacters(in: .whitespaces).isEmpty || working)
             }
         } header: {
-            Text(kind.name)
+            sectionHeader(kind.name)
         } footer: {
-            Text("Redirect URI: \(kind.redirect)")
+            sectionFooter("Redirect URI: \(kind.redirect)")
         }
     }
 
