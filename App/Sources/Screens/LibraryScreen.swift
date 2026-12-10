@@ -4,7 +4,7 @@ import SwiftUI
 /// The shelf: the books that the user reads now, and the read list.
 struct LibraryScreen: View {
     @Environment(AppModel.self) private var app
-    @State private var importing = false
+    @State private var showingDocumentPicker = false
     @State private var reading: Book?
     @State private var deleting: Book?
     @State private var updating = false
@@ -23,7 +23,6 @@ struct LibraryScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     greeting
-                    localFilesLink
                     if query.isEmpty {
                         if !app.library.shownUpdates.isEmpty { updatesLink }
                         if !app.library.shownHistory.isEmpty { historyLink }
@@ -78,24 +77,8 @@ struct LibraryScreen: View {
                 }
             }
             .overlay(alignment: .bottom) { importBanner }
-            .fileImporter(isPresented: $importing, allowedContentTypes: ComicTypes.all, allowsMultipleSelection: true) { result in
-                importing = false
-                guard case let .success(urls) = result else {
-                    // A tap on Cancel is not a failure, so it stays quiet.
-                    if case let .failure(error) = result, (error as NSError).code != NSUserCancelledError {
-                        app.fault = String(localized: "Could not open the file picker.")
-                    }
-                    return
-                }
-                Task {
-                    await app.importItems(urls)
-                    // An alert that comes while the picker closes does not show, so it waits for the picker.
-                    if let fault = app.fault {
-                        app.fault = nil
-                        try? await Task.sleep(for: .milliseconds(600))
-                        app.fault = fault
-                    }
-                }
+            .sheet(isPresented: $showingDocumentPicker) {
+                DocumentPicker(isPresented: $showingDocumentPicker, onPick: handlePickedURLs)
             }
             // A notification of new chapters opens its book.
             .onChange(of: app.openRequest, initial: true) { _, id in
@@ -123,32 +106,6 @@ struct LibraryScreen: View {
                 Text("The book and its progress leave the library. A file that you imported stays where it is.")
             }
         }
-    }
-
-    /// The local files of the device, built in like Aidoku's local files source:
-    /// no source to install, the app opens and the files are here.
-    private var localFilesLink: some View {
-        NavigationLink {
-            LocalFilesScreen()
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "folder").font(.system(size: 20)).foregroundStyle(Palette.accent)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("本地文件").font(Karla.font(16, .bold)).foregroundStyle(Palette.textPrimary)
-                    Text(localFilesSubtitle).font(Karla.font(13)).foregroundStyle(Palette.textSecondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(Palette.textSecondary)
-            }
-            .padding(14)
-            .card()
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    private var localFilesSubtitle: String {
-        let count = app.library.books.count { $0.origin == nil }
-        return count == 0 ? "读取本地文件" : "已导入 \(count) 本"
     }
 
     /// The chapters that the user opened, the newest first.
@@ -212,10 +169,26 @@ struct LibraryScreen: View {
         }
     }
 
-    /// Opens the file picker. Setting it true again while it is still true does nothing, so it goes false first and true on the next run loop.
+    /// Opens the file picker. A plain sheet with the UIKit picker: the
+    /// SwiftUI `.fileImporter` modifier shares its presentation with the
+    /// sheet, the full-screen reader, the confirmation dialog, and the
+    /// RootView alert, and its flag gets stuck so later taps do nothing.
     private func presentImporter() {
-        importing = false
-        DispatchQueue.main.async { importing = true }
+        showingDocumentPicker = true
+    }
+
+    /// The URLs the document picker gave back. The same work the old
+    /// `.fileImporter` success branch did: import, then show the fault
+    /// after the picker closed, or the alert is swallowed by the dismissal.
+    private func handlePickedURLs(_ urls: [URL]) {
+        Task {
+            await app.importItems(urls)
+            if let fault = app.fault {
+                app.fault = nil
+                try? await Task.sleep(for: .milliseconds(600))
+                app.fault = fault
+            }
+        }
     }
 
     private var emptyShelf: some View {
@@ -554,4 +527,5 @@ struct CategoriesSheet: View {
         name = ""
     }
 }
+
 
