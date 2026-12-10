@@ -73,14 +73,15 @@ struct HistoryScreen: View {
             if let opened = app.book(book.id) { onRead(opened) }
         } label: {
             HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(book.title).font(Karla.font(15, .bold)).foregroundStyle(Palette.textPrimary).lineLimit(1)
+                CoverThumb(url: app.cover(of: book))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(book.title).font(.body).foregroundStyle(.primary).lineLimit(2)
                     if let chapter = chapterTitle(entry, book) {
-                        Text(chapter).font(Karla.font(13)).foregroundStyle(Palette.textSecondary).lineLimit(1)
+                        Text(chapter).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
                 Spacer()
-                Text(entry.date.formatted(date: .omitted, time: .shortened)).font(Karla.font(13)).foregroundStyle(Palette.textSecondary)
+                Text(entry.date.formatted(date: .omitted, time: .shortened)).font(.footnote).foregroundStyle(.secondary)
             }
         }
     }
@@ -88,4 +89,15 @@ struct HistoryScreen: View {
 
 private extension Array {
     subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
+}
+
+/// A small cover of a book in a list, like Aidoku's history rows.
+private struct CoverThumb: View {
+    let url: URL
+    var body: some View {
+        AsyncImage(url: url) { image in image.resizable().scaledToFill() } placeholder: { Palette.surfaceHigh }
+            .frame(width: 40, height: 56)
+            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+            .accessibilityHidden(true)
+    }
 }

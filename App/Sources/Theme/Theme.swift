@@ -38,12 +38,12 @@ extension UIColor {
     }
 }
 
-/// The corner radius of every card, button, and cover. It is rounder than the 8 points of the system,
-/// so cards feel soft and native, like the grouped cards of the iOS Settings app.
-let corner: CGFloat = 20
+/// The corner radius of every card and button, like the grouped cards of the iOS Settings app.
+/// Aidoku uses the system radius, not a rounder custom one.
+let corner: CGFloat = 10
 
-/// The space at the left and the right of the content of a screen.
-let gutter: CGFloat = 20
+/// The space at the left and the right of the content of a screen: the standard iOS margin.
+let gutter: CGFloat = 16
 
 /// The system font, so the app reads like a native iOS app. Karla is no longer used.
 /// The function keeps its old name and shape, so every call site works unchanged.
@@ -132,19 +132,18 @@ extension View {
         modifier(AsaScreen())
     }
 
-    /// A card with a soft fill and a thin outline.
+    /// A card with a soft fill. Aidoku draws no outline on cards; the grouped background gives the separation.
     func card() -> some View {
         padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Palette.surface, in: RoundedRectangle(cornerRadius: corner, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: corner, style: .continuous).stroke(Palette.outline, lineWidth: 0.5))
     }
 
     /// A form with the colours of the app in place of the grey of the system.
+    /// Rows use the system body font, like Aidoku, instead of a forced size.
     func asaForm() -> some View {
         scrollContentBackground(.hidden)
             .background(Palette.background.ignoresSafeArea())
-            .font(Karla.font(16))
             .listRowBackground(Palette.surface)
     }
 }

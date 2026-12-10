@@ -10,7 +10,7 @@ struct DiscoverScreen: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: 20) {
                     if app.library.installed.isEmpty {
                         title.padding(.horizontal, gutter)
                         EmptyArt(
@@ -53,8 +53,8 @@ struct DiscoverScreen: View {
 
     private var title: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Something new to read").font(Karla.font(15, .medium)).foregroundStyle(Palette.textSecondary)
-            Text("Discover").font(Karla.font(32, .bold, relativeTo: .largeTitle))
+            Text("Something new to read").font(.subheadline).foregroundStyle(.secondary)
+            Text("Discover").font(.largeTitle)
         }
         .padding(.top, 4)
         .accessibilityElement(children: .combine)
@@ -121,11 +121,11 @@ struct DiscoverHero: View {
         HStack(alignment: .bottom, spacing: 16) {
             VStack(alignment: .leading, spacing: 10) {
                 Text(String(localized: "Popular now").uppercased())
-                    .font(Karla.font(12, .bold))
+                    .font(.caption.weight(.bold))
                     .kerning(1.5)
                     .foregroundStyle(Palette.accent)
                 Text(shown.details?.series.title ?? shown.item.hit.series.title)
-                    .font(Karla.font(26, .heavy, relativeTo: .title))
+                    .font(.title.weight(.heavy))
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                 let facts = [shown.item.sourceName] + (shown.details?.genres.prefix(3).map { $0 } ?? [])
@@ -134,8 +134,8 @@ struct DiscoverHero: View {
                 }
                 if let summary = shown.details?.summary {
                     Text(summary)
-                        .font(Karla.font(14))
-                        .foregroundStyle(Palette.textPrimary.opacity(0.85))
+                        .font(.subheadline)
+                        .foregroundStyle(.primary.opacity(0.85))
                         .lineLimit(3)
                 }
                 HStack(spacing: 10) {
@@ -160,7 +160,7 @@ struct DiscoverHero: View {
             ForEach(items.indices, id: \.self) { i in
                 let current = i == index % items.count
                 Capsule()
-                    .fill(current ? Palette.textPrimary : Palette.outline)
+                    .fill(current ? Color.primary : Palette.outline)
                     .frame(width: current ? 26 : 10, height: 4)
             }
         }

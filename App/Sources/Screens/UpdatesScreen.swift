@@ -23,7 +23,7 @@ struct UpdatesScreen: View {
             }
         }
         .asaForm()
-        .listStyle(.grouped)
+        .listStyle(.plain)
         .listSectionSpacing(10)
         .asaScreen()
         .navigationTitle("Updates")
@@ -59,9 +59,9 @@ struct UpdatesScreen: View {
         } label: {
             HStack(spacing: 12) {
                 CoverThumb(url: app.cover(of: book))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(book.title).font(Karla.font(15, .bold)).foregroundStyle(Palette.textPrimary).lineLimit(1)
-                    Text(update.title ?? String(localized: "Chapter \(update.chapter + 1)")).font(Karla.font(13)).foregroundStyle(Palette.textSecondary).lineLimit(1)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(book.title).font(.body).foregroundStyle(.primary).lineLimit(1)
+                    Text(update.title ?? String(localized: "Chapter \(update.chapter + 1)")).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
                 }
                 Spacer()
                 if app.isDownloaded(book.id, index: update.chapter) {

@@ -85,7 +85,7 @@ struct PageReader: View {
                 PDFReader(document: document, mode: pdfMode, page: $page) { toggleBars() }
                     .ignoresSafeArea()
             case let .images(pages) where pages.isEmpty:
-                Text("This chapter has no pages.").font(Karla.font(16)).foregroundStyle(Palette.textSecondary)
+                Text("This chapter has no pages.").font(.body).foregroundStyle(.secondary)
             case let .images(pages):
                 switch mode {
                 case .vertical:
@@ -171,9 +171,9 @@ struct PageReader: View {
                 }
                 .accessibilityLabel("Close")
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(title).font(Karla.font(16, .bold)).lineLimit(1)
+                    Text(title).font(.headline).lineLimit(1)
                     if let subtitle {
-                        Text(subtitle).font(Karla.font(12)).foregroundStyle(Palette.textSecondary).lineLimit(1)
+                        Text(subtitle).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -198,8 +198,8 @@ struct PageReader: View {
                     .accessibilityValue(String(localized: "\(page + 1) of \(count)"))
                 }
                 Text(pageLabel)
-                    .font(Karla.font(13, .medium))
-                    .foregroundStyle(Palette.textSecondary)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
             .padding(.horizontal, gutter)

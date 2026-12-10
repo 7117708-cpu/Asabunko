@@ -93,7 +93,7 @@ struct SearchScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("Search").font(Karla.font(32, .bold, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
+                    Text("Search").font(.largeTitle).accessibilityAddTraits(.isHeader)
                     field
                     if model.searching {
                         ProgressView(value: Double(model.answered), total: Double(max(model.asked, 1)))
@@ -114,9 +114,9 @@ struct SearchScreen: View {
 
     private var field: some View {
         HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").foregroundStyle(Palette.textSecondary)
-            TextField("", text: $model.text, prompt: Text("Search titles").foregroundColor(Palette.textSecondary))
-                .font(Karla.font(16))
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField("", text: $model.text, prompt: Text("Search titles").foregroundColor(.secondary))
+                .font(.body)
                 .submitLabel(.search)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
@@ -125,15 +125,14 @@ struct SearchScreen: View {
                 .accessibilityLabel("Search titles")
             if !model.text.isEmpty {
                 Button { model.clear() } label: {
-                    Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.textSecondary).frame(width: 44, height: 44)
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary).frame(width: 30, height: 30)
                 }
                 .accessibilityLabel("Clear the search")
             }
         }
-        .padding(.leading, 14)
-        .frame(minHeight: 52)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: corner, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: corner, style: .continuous).stroke(focused ? Palette.accent : Palette.outline, lineWidth: focused ? 2 : 1))
+        .padding(.leading, 12)
+        .frame(minHeight: 36)
+        .background(Color(.systemGray5), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         .contentShape(Rectangle())
         .onTapGesture { focused = true }
     }
@@ -154,8 +153,8 @@ struct SearchScreen: View {
                 EmptyArt(covers: [], title: "Nothing found", text: "No source found \"\(model.query)\".")
             } else if !groups.isEmpty {
                 Text("\(groups.count) title\(groups.count == 1 ? "" : "s") for \"\(model.query)\"")
-                    .font(Karla.font(14)).foregroundStyle(Palette.textSecondary)
-                LazyVGrid(columns: columns, spacing: 22) {
+                    .font(.subheadline).foregroundStyle(.secondary)
+                LazyVGrid(columns: columns, spacing: 16) {
                     ForEach(groups) { group in
                         NavigationLink { OnlineSeriesScreen(hits: group.hits) } label: { tile(group) }
                             .buttonStyle(.plain)
@@ -178,16 +177,16 @@ struct SearchScreen: View {
                 .overlay(alignment: .topTrailing) {
                     if group.hits.count > 1 {
                         Text("\(group.hits.count)")
-                            .font(Karla.font(12, .bold))
+                            .font(.caption.weight(.bold))
                             .foregroundStyle(Palette.onAccent)
                             .frame(minWidth: 22, minHeight: 22)
                             .background(Palette.accent, in: Capsule())
                             .padding(6)
                     }
                 }
-            Text(group.title).font(Karla.font(14, .bold)).lineLimit(2).multilineTextAlignment(.leading)
+            Text(group.title).font(.subheadline.weight(.semibold)).lineLimit(2).multilineTextAlignment(.leading)
             Text(group.hits.count == 1 ? name(group.hits[0].source) : "\(group.hits.count) sources")
-                .font(Karla.font(12)).foregroundStyle(Palette.textSecondary).lineLimit(1)
+                .font(.footnote).foregroundStyle(.secondary).lineLimit(1)
         }
         .accessibilityElement(children: .combine)
     }
@@ -196,7 +195,7 @@ struct SearchScreen: View {
 
     private var recentSearches: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Recent searches").font(Karla.font(17, .bold)).accessibilityAddTraits(.isHeader)
+            Text("Recent searches").font(.headline).accessibilityAddTraits(.isHeader)
             FlowLayout(spacing: 8) {
                 ForEach(recent, id: \.self) { past in
                     Button {
@@ -205,15 +204,15 @@ struct SearchScreen: View {
                     } label: {
                         Label(past, systemImage: "clock.arrow.circlepath").lineLimit(1)
                     }
-                    .font(Karla.font(14, .medium))
+                    .font(.subheadline.weight(.medium))
                     .padding(.horizontal, 12)
                     .frame(minHeight: 36)
                     .background(Palette.surfaceHigh, in: Capsule())
                     .buttonStyle(.plain)
                 }
                 Button("Clear") { RecentSearches.clear() }
-                    .font(Karla.font(14, .medium))
-                    .foregroundStyle(Palette.textSecondary)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
                     .padding(.horizontal, 12)
                     .frame(minHeight: 36)
                     .buttonStyle(.plain)
