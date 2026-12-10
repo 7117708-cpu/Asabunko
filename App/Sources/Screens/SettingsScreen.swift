@@ -1,21 +1,14 @@
 import AsaCore
 import SwiftUI
 
-/// The look, the reader, and the facts about the app.
+/// The settings of the app.
+///
+/// The top level only holds a few entry rows, like Aidoku's Settings:
+/// the sources and the feature pages sit one tap away, and the switches
+/// live inside their own pages instead of all being laid out here.
 struct SettingsScreen: View {
     @Environment(AppModel.self) private var app
-    @AppStorage(Appearance.key) private var appearance = Appearance.system
-    @State private var showFontLicense = false
-    @State private var newer: String?
-    @State private var exporting: BackupFile?
-    @State private var restoring = false
-    @State private var pending: Backup?
-    @State private var message: String?
     @State private var startingOver = false
-    @AppStorage(ReaderSettings.keepAwakeKey) private var keepAwake = true
-    @AppStorage(AppModel.privateReadingKey) private var privateReading = false
-    @AppStorage(ChapterChecks.enabledKey) private var checks = false
-    @AppStorage(ChapterChecks.wifiKey) private var wifiOnly = false
 
     /// A section header in the small grey style of the iOS Settings app,
     /// like Aidoku's. The form sets a 16-point body font on the whole list,
@@ -91,142 +84,202 @@ struct SettingsScreen: View {
                     }
                 }
                 Section {
-                    Toggle("Check in the background", isOn: Binding(get: { checks }, set: { on in
-                        checks = on
-                        ChapterChecks.schedule()
-                        if on { Task { if !(await ChapterChecks.askForNotifications()) { message = String(localized: "Turn on the notifications of Asabunko in the Settings app to know about new chapters.") } } }
-                    }))
-                    Toggle("Download only on Wi-Fi", isOn: $wifiOnly)
-                } header: {
-                    sectionHeader("New chapters")
-                }
-                Section {
-                    Picker("Appearance", selection: $appearance) {
-                        ForEach(Appearance.allCases) { Text($0.name).tag($0) }
-                    }
-                } header: {
-                    sectionHeader("Look")
-                }
-                Section {
-                    Picker("Reading mode", selection: Binding(get: { app.library.defaultMode }, set: { app.setDefaultMode($0) })) {
-                        ForEach(ReadingMode.allCases, id: \.self) { Text($0.name).tag($0) }
-                    }
-                    Toggle("Keep the screen on", isOn: $keepAwake)
-                    Toggle("Private reading", isOn: $privateReading)
-                } header: {
-                    sectionHeader("Reader")
-                }
-                Section {
-                    Button("Save a backup") {
-                        do { exporting = BackupFile(data: try app.backup()) } catch { message = error.localizedDescription }
-                    }
-                    Button("Restore a backup") { restoring = true }
-                } header: {
-                    sectionHeader("Backup")
-                }
-                Section {
-                    if let newer {
-                        Link(destination: URL(string: AppInfo.repository + "/releases/latest")!) {
-                            Label {
-                                Text("Version \(newer) is available")
-                            } icon: {
-                                SettingsIcon(systemImage: "arrow.down.circle", color: .green)
-                            }
-                        }
-                        .font(Karla.font(16, .bold))
-                    }
-                    Link(destination: URL(string: AppInfo.kofi)!) {
+                    NavigationLink { NewChaptersSettingsView() } label: {
                         Label {
-                            Text("Support the project on Ko-fi")
+                            Text("New chapters")
                         } icon: {
-                            SettingsIcon(systemImage: "cup.and.saucer", color: .pink)
+                            SettingsIcon(systemImage: "bell.fill", color: .red)
                         }
                     }
-                    Link(destination: URL(string: AppInfo.repository)!) {
+                    NavigationLink { LookSettingsView() } label: {
                         Label {
-                            Text("Source code on GitHub")
+                            Text("Look")
                         } icon: {
-                            SettingsIcon(systemImage: "chevron.left.forwardslash.chevron.right", color: .gray)
+                            SettingsIcon(systemImage: "textformat.size", color: .blue)
                         }
                     }
-                    LabeledContent("Version", value: AppInfo.version)
-                } header: {
-                    sectionHeader("About")
-                }
-                Section {
-                    Text("The code is under the GPL-3.0-or-later licence. Karla, the font of the app, is under the SIL Open Font License, Version 1.1. The archives open with libarchive, under the BSD License.")
-                        .foregroundStyle(Palette.textSecondary)
-                    Button(showFontLicense ? String(localized: "Hide the font license") : String(localized: "Show the font license")) {
-                        showFontLicense.toggle()
+                    NavigationLink { ReaderSettingsView() } label: {
+                        Label {
+                            Text("Reader")
+                        } icon: {
+                            SettingsIcon(systemImage: "book.fill", color: .green)
+                        }
                     }
-                    if showFontLicense {
-                        Text(Self.fontLicense)
-                            .font(.system(size: 11, design: .monospaced))
-                            .foregroundStyle(Palette.textSecondary)
-                            .textSelection(.enabled)
+                    NavigationLink { BackupSettingsView() } label: {
+                        Label {
+                            Text("Backup")
+                        } icon: {
+                            SettingsIcon(systemImage: "externaldrive.fill", color: .orange)
+                        }
                     }
-                } header: {
-                    sectionHeader("Licenses")
+                    NavigationLink { AboutSettingsView() } label: {
+                        Label {
+                            Text("About")
+                        } icon: {
+                            SettingsIcon(systemImage: "info.circle.fill", color: .gray)
+                        }
+                    }
                 }
             }
             .listStyle(.insetGrouped)
             .asaForm()
             .asaScreen()
             .navigationTitle("Settings")
-                        .task { newer = await UpdateCheck.newerVersion() }
-            .fileExporter(
-                isPresented: Binding(get: { exporting != nil }, set: { if !$0 { exporting = nil } }),
-                document: exporting, contentType: .json,
-                // The time is in the name, so a new backup does not take the place of an older one.
-                defaultFilename: "Asabunko " + Self.stamp.string(from: .now)
-            ) { _ in exporting = nil }
-            .fileImporter(isPresented: $restoring, allowedContentTypes: [.json]) { result in
-                guard case let .success(url) = result else { return }
-                let access = url.startAccessingSecurityScopedResource()
-                defer { if access { url.stopAccessingSecurityScopedResource() } }
-                do {
-                    pending = try Backup.decode(Data(contentsOf: url))
-                } catch Backup.Failure.newer {
-                    message = String(localized: "A newer version of Asabunko made this backup. Update the app first.")
-                } catch {
-                    message = String(localized: "This file is not a backup of Asabunko.")
-                }
-            }
-            .confirmationDialog(
-                "Restore the backup?",
-                isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
-                titleVisibility: .visible
-            ) {
-                Button("Restore", role: .destructive) {
-                    guard let backup = pending else { return }
-                    pending = nil
-                    Task {
-                        let result = await app.restore(backup)
-                        // An alert that comes while the dialog closes does not show, so it waits for the dialog.
-                        try? await Task.sleep(for: .milliseconds(600))
-                        var text = String(localized: "The backup is restored.")
-                        if !result.skipped.isEmpty {
-                            text += "\n\n" + String(localized: "Import these books again, because their files are not on this device:") + "\n" + result.skipped.joined(separator: "\n")
-                        }
-                        if !result.sources.isEmpty {
-                            text += "\n\n" + String(localized: "These sources did not download. Open Settings, Sources, and install them again when you have a network:") + "\n" + result.sources.joined(separator: "\n")
-                        }
-                        message = text
-                    }
-                }
-            } message: {
-                Text("The backup takes the place of your library and your sources. Your online books come back, and the chapters download again.")
-            }
             .confirmationDialog("Start a new library?", isPresented: $startingOver, titleVisibility: .visible) {
                 Button("Start a new library", role: .destructive) { app.startNewLibrary() }
             } message: {
                 Text("The new library is empty. The copy of the old file stays.")
             }
-            .alert("Backup", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
-                Button("OK") { message = nil }
-            } message: {
-                Text(message ?? "")
+        }
+    }
+}
+
+/// The new-chapter checks: the background check and the Wi-Fi-only download.
+/// Like Aidoku, these switches live on their own page instead of the top level.
+private struct NewChaptersSettingsView: View {
+    @AppStorage(ChapterChecks.enabledKey) private var checks = false
+    @AppStorage(ChapterChecks.wifiKey) private var wifiOnly = false
+    @State private var message: String?
+
+    var body: some View {
+        List {
+            Section {
+                Toggle("Check in the background", isOn: Binding(get: { checks }, set: { on in
+                    checks = on
+                    ChapterChecks.schedule()
+                    if on { Task { if !(await ChapterChecks.askForNotifications()) { message = String(localized: "Turn on the notifications of Asabunko in the Settings app to know about new chapters.") } } }
+                }))
+                Toggle("Download only on Wi-Fi", isOn: $wifiOnly)
             }
+        }
+        .listStyle(.insetGrouped)
+        .asaForm()
+        .asaScreen()
+        .navigationTitle("New chapters")
+        .navigationBarTitleDisplayMode(.inline)
+        .alert("New chapters", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+            Button("OK") { message = nil }
+        } message: {
+            Text(message ?? "")
+        }
+    }
+}
+
+/// The look of the app: the appearance picker, on its own page
+/// like Aidoku's Appearance page.
+private struct LookSettingsView: View {
+    @AppStorage(Appearance.key) private var appearance = Appearance.system
+
+    var body: some View {
+        List {
+            Section {
+                Picker("Appearance", selection: $appearance) {
+                    ForEach(Appearance.allCases) { Text($0.name).tag($0) }
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .asaForm()
+        .asaScreen()
+        .navigationTitle("Look")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// The reader: the reading mode and the switches for the screen and private reading,
+/// on their own page like Aidoku's Reader page.
+private struct ReaderSettingsView: View {
+    @Environment(AppModel.self) private var app
+    @AppStorage(ReaderSettings.keepAwakeKey) private var keepAwake = true
+    @AppStorage(AppModel.privateReadingKey) private var privateReading = false
+
+    var body: some View {
+        List {
+            Section {
+                Picker("Reading mode", selection: Binding(get: { app.library.defaultMode }, set: { app.setDefaultMode($0) })) {
+                    ForEach(ReadingMode.allCases, id: \.self) { Text($0.name).tag($0) }
+                }
+                Toggle("Keep the screen on", isOn: $keepAwake)
+                Toggle("Private reading", isOn: $privateReading)
+            }
+        }
+        .listStyle(.insetGrouped)
+        .asaForm()
+        .asaScreen()
+        .navigationTitle("Reader")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// The backup: save and restore, on its own page like Aidoku's Backups page.
+private struct BackupSettingsView: View {
+    @Environment(AppModel.self) private var app
+    @State private var exporting: BackupFile?
+    @State private var restoring = false
+    @State private var pending: Backup?
+    @State private var message: String?
+
+    var body: some View {
+        List {
+            Section {
+                Button("Save a backup") {
+                    do { exporting = BackupFile(data: try app.backup()) } catch { message = error.localizedDescription }
+                }
+                Button("Restore a backup") { restoring = true }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .asaForm()
+        .asaScreen()
+        .navigationTitle("Backup")
+        .navigationBarTitleDisplayMode(.inline)
+        .fileExporter(
+            isPresented: Binding(get: { exporting != nil }, set: { if !$0 { exporting = nil } }),
+            document: exporting, contentType: .json,
+            // The time is in the name, so a new backup does not take the place of an older one.
+            defaultFilename: "Asabunko " + Self.stamp.string(from: .now)
+        ) { _ in exporting = nil }
+        .fileImporter(isPresented: $restoring, allowedContentTypes: [.json]) { result in
+            guard case let .success(url) = result else { return }
+            let access = url.startAccessingSecurityScopedResource()
+            defer { if access { url.stopAccessingSecurityScopedResource() } }
+            do {
+                pending = try Backup.decode(Data(contentsOf: url))
+            } catch Backup.Failure.newer {
+                message = String(localized: "A newer version of Asabunko made this backup. Update the app first.")
+            } catch {
+                message = String(localized: "This file is not a backup of Asabunko.")
+            }
+        }
+        .confirmationDialog(
+            "Restore the backup?",
+            isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button("Restore", role: .destructive) {
+                guard let backup = pending else { return }
+                pending = nil
+                Task {
+                    let result = await app.restore(backup)
+                    // An alert that comes while the dialog closes does not show, so it waits for the dialog.
+                    try? await Task.sleep(for: .milliseconds(600))
+                    var text = String(localized: "The backup is restored.")
+                    if !result.skipped.isEmpty {
+                        text += "\n\n" + String(localized: "Import these books again, because their files are not on this device:") + "\n" + result.skipped.joined(separator: "\n")
+                    }
+                    if !result.sources.isEmpty {
+                        text += "\n\n" + String(localized: "These sources did not download. Open Settings, Sources, and install them again when you have a network:") + "\n" + result.sources.joined(separator: "\n")
+                    }
+                    message = text
+                }
+            }
+        } message: {
+            Text("The backup takes the place of your library and your sources. Your online books come back, and the chapters download again.")
+        }
+        .alert("Backup", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+            Button("OK") { message = nil }
+        } message: {
+            Text(message ?? "")
         }
     }
 
@@ -237,6 +290,75 @@ struct SettingsScreen: View {
         formatter.dateFormat = "yyyy-MM-dd HH-mm-ss"
         return formatter
     }()
+}
+
+/// The facts about the app: the version, the links, and the licenses,
+/// on its own page like Aidoku's About page.
+private struct AboutSettingsView: View {
+    @State private var newer: String?
+    @State private var showFontLicense = false
+
+    /// A section header in the small grey style of the iOS Settings app,
+    /// like Aidoku's. The form sets a 16-point body font on the whole list,
+    /// which would otherwise make the headers look big and dark.
+    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+    }
+
+    var body: some View {
+        List {
+            Section {
+                if let newer {
+                    Link(destination: URL(string: AppInfo.repository + "/releases/latest")!) {
+                        Label {
+                            Text("Version \(newer) is available")
+                        } icon: {
+                            SettingsIcon(systemImage: "arrow.down.circle", color: .green)
+                        }
+                    }
+                    .font(Karla.font(16, .bold))
+                }
+                Link(destination: URL(string: AppInfo.kofi)!) {
+                    Label {
+                        Text("Support the project on Ko-fi")
+                    } icon: {
+                        SettingsIcon(systemImage: "cup.and.saucer", color: .pink)
+                    }
+                }
+                Link(destination: URL(string: AppInfo.repository)!) {
+                    Label {
+                        Text("Source code on GitHub")
+                    } icon: {
+                        SettingsIcon(systemImage: "chevron.left.forwardslash.chevron.right", color: .gray)
+                    }
+                }
+                LabeledContent("Version", value: AppInfo.version)
+            }
+            Section {
+                Text("The code is under the GPL-3.0-or-later licence. Karla, the font of the app, is under the SIL Open Font License, Version 1.1. The archives open with libarchive, under the BSD License.")
+                    .foregroundStyle(Palette.textSecondary)
+                Button(showFontLicense ? String(localized: "Hide the font license") : String(localized: "Show the font license")) {
+                    showFontLicense.toggle()
+                }
+                if showFontLicense {
+                    Text(Self.fontLicense)
+                        .font(.system(size: 11, design: .monospaced))
+                        .foregroundStyle(Palette.textSecondary)
+                        .textSelection(.enabled)
+                }
+            } header: {
+                sectionHeader("Licenses")
+            }
+        }
+        .listStyle(.insetGrouped)
+        .asaForm()
+        .asaScreen()
+        .navigationTitle("About")
+        .navigationBarTitleDisplayMode(.inline)
+        .task { newer = await UpdateCheck.newerVersion() }
+    }
 
     /// The text of the SIL Open Font License, from the file next to the font.
     static var fontLicense: String {
