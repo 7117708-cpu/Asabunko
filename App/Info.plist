@@ -51,7 +51,6 @@
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>vnd.comicbook-zip</string>
-				<string>com.jiaomaduodiantang.cbz</string>
 			</array>
 		</dict>
 		<dict>
@@ -64,7 +63,6 @@
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>vnd.comicbook-rar</string>
-				<string>com.jiaomaduodiantang.cbr</string>
 			</array>
 		</dict>
 		<dict>
@@ -195,42 +193,6 @@
 			<string>Comic Book Rar Archive</string>
 			<key>UTTypeConformsTo</key>
 			<array>
-				<string>public.archive</string>
-			</array>
-			<key>UTTypeTagSpecification</key>
-			<dict>
-				<key>public.filename-extension</key>
-				<array>
-					<string>cbr</string>
-				</array>
-			</dict>
-		</dict>
-		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.jiaomaduodiantang.cbz</string>
-			<key>UTTypeDescription</key>
-			<string>Comic book archive (ZIP)</string>
-			<key>UTTypeConformsTo</key>
-			<array>
-				<string>public.data</string>
-				<string>public.zip-archive</string>
-			</array>
-			<key>UTTypeTagSpecification</key>
-			<dict>
-				<key>public.filename-extension</key>
-				<array>
-					<string>cbz</string>
-				</array>
-			</dict>
-		</dict>
-		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>com.jiaomaduodiantang.cbr</string>
-			<key>UTTypeDescription</key>
-			<string>Comic book archive (RAR)</string>
-			<key>UTTypeConformsTo</key>
-			<array>
-				<string>public.data</string>
 				<string>public.archive</string>
 			</array>
 			<key>UTTypeTagSpecification</key>
