@@ -142,7 +142,7 @@ struct SearchScreen: View {
     private var content: some View {
         let groups = shown
         if app.library.installed.isEmpty {
-            EmptyArt(covers: [], title: "No sources yet") {
+            EmptyArt(covers: [], title: "No sources yet", text: nil) {
                 NavigationLink { SourcesHomeScreen() } label: { Text("Add sources") }.buttonStyle(PillButtonStyle())
             }
         } else if model.query.isEmpty {

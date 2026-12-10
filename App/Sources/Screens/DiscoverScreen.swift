@@ -15,7 +15,8 @@ struct DiscoverScreen: View {
                         title.padding(.horizontal, gutter)
                         EmptyArt(
                             covers: [],
-                            title: "Nothing to discover yet"
+                            title: "Nothing to discover yet",
+                            text: nil
                         ) {
                             NavigationLink { SourcesHomeScreen() } label: { Text("Add sources") }
                                 .buttonStyle(PillButtonStyle())

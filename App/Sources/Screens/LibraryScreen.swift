@@ -194,7 +194,8 @@ struct LibraryScreen: View {
     private var emptyShelf: some View {
         EmptyArt(
             covers: app.discover.covers.dropFirst(3).map { $0 },
-            title: "Your shelf is empty"
+            title: "Your shelf is empty",
+            text: nil
         ) {
             Button("Import a book") { presentImporter() }.buttonStyle(PillButtonStyle())
         }

@@ -51,7 +51,7 @@ struct EmptyArt<Actions: View>: View {
     let covers: [URLRequest]
     /// The keys of the String Catalog, so that the text has the language of the device.
     let title: LocalizedStringKey
-    let text: LocalizedStringKey? = nil
+    let text: LocalizedStringKey?
     @ViewBuilder var actions: () -> Actions
 
     var body: some View {
@@ -83,6 +83,11 @@ extension EmptyArt where Actions == EmptyView {
         // closure passed in call") or an explicit `actions:` argument
         // ("extra argument 'actions' in call"). Assign the stored properties
         // directly instead; the memberwise initializer is not reachable here.
+        // NOTE: `text` has no default value on the property itself. Like
+        // Aidoku's YearInReviewBar, defaults live in the init parameters
+        // (`text: ... = nil` below), not on the stored property: a `let` with
+        // a default value may not be assigned again in an initializer
+        // ("immutable value may only be initialized once").
         self.covers = covers
         self.title = title
         self.text = text
