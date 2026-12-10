@@ -77,11 +77,16 @@ struct EmptyArt<Actions: View>: View {
 
 extension EmptyArt where Actions == EmptyView {
     init(covers: [URLRequest], title: LocalizedStringKey, text: LocalizedStringKey? = nil) {
-        // NOTE: do not use a trailing closure here. With `text` defaulted,
-        // the compiler resolves `self.init(covers:title:text:) { ... }` to this
-        // very initializer and reports "extra trailing closure passed in call".
-        // Passing `actions:` explicitly selects the memberwise initializer.
-        self.init(covers: covers, title: title, text: text, actions: { EmptyView() })
+        // NOTE: do not delegate with `self.init(...)` here. In this conditional
+        // extension the compiler resolves `self.init` to this very initializer,
+        // whether the actions closure is a trailing closure ("extra trailing
+        // closure passed in call") or an explicit `actions:` argument
+        // ("extra argument 'actions' in call"). Assign the stored properties
+        // directly instead; the memberwise initializer is not reachable here.
+        self.covers = covers
+        self.title = title
+        self.text = text
+        self.actions = { EmptyView() }
     }
 }
 
