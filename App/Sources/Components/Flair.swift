@@ -83,11 +83,6 @@ extension EmptyArt where Actions == EmptyView {
         // closure passed in call") or an explicit `actions:` argument
         // ("extra argument 'actions' in call"). Assign the stored properties
         // directly instead; the memberwise initializer is not reachable here.
-        // NOTE: `text` has no default value on the property itself. Like
-        // Aidoku's YearInReviewBar, defaults live in the init parameters
-        // (`text: ... = nil` below), not on the stored property: a `let` with
-        // a default value may not be assigned again in an initializer
-        // ("immutable value may only be initialized once").
         self.covers = covers
         self.title = title
         self.text = text
@@ -195,7 +190,7 @@ struct CoverRow<Item: Identifiable, Destination: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
-                .font(.title3.weight(.semibold))
+                .font(Karla.font(19, .bold))
                 .padding(.horizontal, gutter)
                 .accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal, showsIndicators: false) {

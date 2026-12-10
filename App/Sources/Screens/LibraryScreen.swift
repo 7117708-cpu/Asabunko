@@ -82,7 +82,7 @@ struct LibraryScreen: View {
                 guard case let .success(urls) = result else {
                     // A tap on Cancel is not a failure, so it stays quiet.
                     if case let .failure(error) = result, (error as NSError).code != NSUserCancelledError {
-                        app.fault = String(localized: "Could not open the file picker.")
+                        app.fault = "Could not open the file picker."
                     }
                     return
                 }
@@ -315,7 +315,7 @@ struct LibraryScreen: View {
 
     private func sectionTitle(_ text: String) -> some View {
         Text(text)
-            .font(.title3.weight(.semibold))
+            .font(Karla.font(19, .bold))
             .accessibilityAddTraits(.isHeader)
     }
 
