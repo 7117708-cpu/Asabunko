@@ -82,7 +82,7 @@ struct LibraryScreen: View {
                 guard case let .success(urls) = result else {
                     // A tap on Cancel is not a failure, so it stays quiet.
                     if case let .failure(error) = result, (error as NSError).code != NSUserCancelledError {
-                        app.fault = "Could not open the file picker."
+                        app.fault = String(localized: "Could not open the file picker.")
                     }
                     return
                 }

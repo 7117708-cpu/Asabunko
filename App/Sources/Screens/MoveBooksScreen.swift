@@ -125,7 +125,7 @@ struct MoveBooksScreen: View {
                 try app.move(book, to: installed, details: details)
                 count += 1
             } catch {
-                app.fault = "\(book.title) did not move: \(error.localizedDescription)"
+                app.fault = String(localized: "\(book.title) did not move: \(error.localizedDescription)")
             }
         }
         moved = count
